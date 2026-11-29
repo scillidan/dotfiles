@@ -30,6 +30,8 @@ fbkm: bash fzf-txt.sh bookmarks
 fcht: bash fzf-txt.sh cheatsheets
 fcmd: bash fzf-txt.sh commands
 fsct: bash fzf-txt.sh shortcuts
+fbs: bash fzf-txt.sh bookmarks-search
+fcr: bash fzf-txt.sh commands-run
 
 ## Git
 git-init: bash git-init.sh
