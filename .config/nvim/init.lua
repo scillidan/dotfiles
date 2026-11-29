@@ -47,10 +47,10 @@ if vim.g.neovide then
 	vim.o.guifont = "Sarasa Term SC Nerd:h9.5"
 
 	-- https://github.com/neovide/neovide/issues/1282
-	vim.keymap.set("n", "<D-v>", '"+P') -- Paste normal mode
-	vim.keymap.set("v", "<D-v>", '"+P') -- Paste visual mode
-	vim.keymap.set("c", "<D-v>", "<C-R>+") -- Paste command mode
-	vim.keymap.set("i", "<D-v>", "<C-R>+") -- Paste insert mode
+	vim.keymap.set("n", "<C-v>", '"+P') -- Paste normal mode
+	vim.keymap.set("v", "<C-v>", '"+P') -- Paste visual mode
+	vim.keymap.set("c", "<C-v>", "<C-R>+") -- Paste command mode
+	vim.keymap.set("i", "<C-v>", "<C-R>+") -- Paste insert mode
 end
 
 vim.api.nvim_command("language en_US.UTF-8")
