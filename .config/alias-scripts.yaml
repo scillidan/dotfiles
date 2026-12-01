@@ -1,37 +1,45 @@
 ## https://github.com/scillidan/scripts
 
+gh-del-workflow-run: bash gh-del-workflow-run.sh
+gh-disable-workflow: bash gh-disable-workflow.sh
+ptf: bash puzz_transform.sh
 abbr: bash llm-abbreviate.sh
 cmnt: bash llm-comment.sh
 expl: bash llm-explain.sh
-gh-del-workflow-run: bash gh-del-workflow-run.sh
-gh-disable-workflow: bash gh-disable-workflow.sh
-lambda: bash llm-lambda_replace.sh
-ob: bash urls-open.sh
-psort: bash puzz_sort.sh
-ptf: bash puzz_transform.sh
 sum: bash llm-summarize.sh
 trans: bash llm-translate.sh
 tranx: bash llm-translate-stdin.sh
+lambda: bash llm-lambda-replace.sh
+abbrd: bash deepseek-abbreviate.sh
+cmntd: bash deepseek-comment.sh
+expld: bash deepseek-explain.sh
+sumd: bash deepseek-summarize.sh
+transd: bash deepseek-translate.sh
+lambdad: bash deepseek-lambda-replace.sh
+ob: bash urls-open.sh
+psort: bash puzz_sort.sh
+
+## alacrity
+ala: alacritty-command
 
 ## eilmeldung
 elm: eilmeldung-theme
 
 ## fzf
-fg: bash fzf-ripgrep.sh
-ffg: bash fzf-ripgrep.sh "$USERHOME/Share/files"
-fsdcv: wezterm cli split-pane --right -- bash fzf-sdcv.sh
-ftldr: wezterm cli split-pane --right -- bash fzf-tldr.sh
-ffsdcv: bash fzf-sdcv.sh
-fftldr: bash fzf-tldr.sh
-ffman: bash fzf-files.sh "$USERHOME/Local/Document/man"
-ffdevdocs: bash fzf-files.sh "$USERHOME/Local/Document/devdocs"
-fftables: bash fzf-files.sh "$USERHOME/Share/files/tables"
-fbkm: bash fzf-txt.sh bookmarks
-fcht: bash fzf-txt.sh cheatsheets
-fcmd: bash fzf-txt.sh commands
-fsct: bash fzf-txt.sh shortcuts
-fbs: bash fzf-txt.sh bookmarks-search
-fcr: bash fzf-txt.sh commands-run
+fg: bash fzf-ripgrep.sh --search
+fgf: bash fzf-ripgrep.sh "$USERHOME/Share/files" --search
+## Use with alacritty-command "<command>" in Vicinae - Commands Custom Commands
+fsdcv: bash fzf-sdcv.sh --search
+ftldr: bash fzf-tldr.sh --search
+fman: bash fzf-files.sh --path "$USERHOME/Local/Document/man" --search
+fdd: bash fzf-files.sh --path "$USERHOME/Local/Document/devdocs" --search
+ftb: bash fzf-files.sh --path "$USERHOME/Share/files/tables" --search
+fbkm: bash fzf-txt.sh bookmarks --search
+fcht: bash fzf-txt.sh cheatsheets --search
+fcmd: bash fzf-txt.sh commands --search
+fsct: bash fzf-txt.sh shortcuts --search
+fbs: bash fzf-txt.sh bookmarks-search --search
+fcr: bash fzf-txt.sh commands-run --search
 
 ## Git
 git-init: bash git-init.sh

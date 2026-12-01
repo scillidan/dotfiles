@@ -1,5 +1,31 @@
 # ~/.bashrc
 
+# --search/--path passed to a script launched without `bash` in front (clink/cmd,
+# SendTo .sh association) are handled here: sourcing this file would otherwise
+# leave them in "$@", where the script's own "$*" picks them up as search text.
+# Any other argument is left alone, so files given to `bash script.sh args` keep
+# working.
+case " $* " in
+*" --search "* | *" --path "*)
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+        --search | --path)
+            [[ $# -ge 2 ]] || {
+                echo "$1: missing value" >&2
+                exit 2
+            }
+            [[ "$1" == "--path" ]] && FZF_PATH="$2" || FZF_SEARCH="$2"
+            shift 2
+            ;;
+        *)
+            shift
+            ;;
+        esac
+    done
+    set --
+    ;;
+esac
+
 export LANG="en_US.UTF-8"
 export USER=$(id -un)
 export EDITOR="nvim"

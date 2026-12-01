@@ -129,7 +129,7 @@ rpse: repos exec
 rpsu: repos update
 
 ## Resterm
-rtw: resterm --workspace $USERHOME\Share\dotfiles\.config\resterm
+rtw: resterm --workspace "$USERHOME/Share/dotfiles/.config/resterm"
 
 ## scooter
 scr: scooter

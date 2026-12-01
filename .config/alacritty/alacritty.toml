@@ -44,5 +44,5 @@ bindings = [
     { key = "F11", mods = "None", action = "ToggleFullscreen" },
     # Shift+Enter -> CSI-u so OpenCode can distinguish it from Enter.
     { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },
-    { key = "Q", mods = "Control|Shift|Alt", action = "Quit" },
+    { key = "Q", mods = "Control|Shift", action = "Quit" }
 ]
