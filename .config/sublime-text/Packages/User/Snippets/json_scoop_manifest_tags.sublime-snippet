@@ -8,7 +8,7 @@
   "suggest": {
     "git": "main/git"
   },
-  "url": "${3:baseurl}/archive/refs/tags/${4:version}.zip",
+  "url": "${3:baseurl}/archive/refs/tags/v${4:version}.zip",
   "hash": "${6:sha256}",
   "extract_dir": "${5:basename}-${4:version}",
   "pre_install": "Remove-Item -Path \\"\$dir\\\\*\\" -Exclude '${5:basename}', 'LICENSE' -Recurse -Force",
