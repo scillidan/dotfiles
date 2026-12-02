@@ -33,7 +33,6 @@ export BROWSER="qutebrowser"
 
 # export USERHOME="<user_home>"
 if [[ $OSTYPE == msys* || $OSTYPE == cygwin* ]]; then
-  # Windows (MSYS/Cygwin): システム環境の USERHOME (例: E:) を MSYS パス (/e) に変換
   if [[ $USERHOME == [A-Za-z]:* ]]; then
     USERHOME=$(cygpath -u -- "$USERHOME")
   fi
@@ -53,10 +52,10 @@ export PIPX_BIN_DIR="$USERHOME/.local/bin/pipx"
 export PATH="$USERHOME/.local/bin:$CARGO_HOME/bin:$GOPATH/bin:$PIPX_BIN_DIR:$PATH"
 export PATH="$USERHOME/Share/scripts:$USERHOME/Share/scripts/arch:$PATH"
 
-source $USERHOME/Local/Source/bash/bash-completion/bash_completion
+# source $USERHOME/Local/Source/bash/bash-completion/bash_completion
 # Skip ble.sh when a script is launched with arguments: sourced files inherit "$@",
 # and ble.sh treats the script's file arguments as its own options and cancels init.
-[[ $- == *i* && $# -eq 0 ]] && source $USERHOME/Local/Source/bash/ble.sh/out/ble.sh
+# [[ $- == *i* && $# -eq 0 ]] && source $USERHOME/Local/Source/bash/ble.sh/out/ble.sh
 
 eval "$(atuin init bash --disable-up-arrow)"
 
