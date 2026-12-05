@@ -9,7 +9,8 @@ binu: bin remove
 binc: bin prune
 
 ## bun
-buni: bun add --registry https://npmreg.proxy.ustclug.org -g
+buni: bun add -g
+bunx: bun add --registry https://npmreg.proxy.ustclug.org -g
 bunu: bun rm -g
 
 ## Codemark

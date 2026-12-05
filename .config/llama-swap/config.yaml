@@ -109,21 +109,3 @@ models:
     ttl: 600
     aliases:
       - "mistral:7b"
-
-  # https://huggingface.co/Qwen/Qwen3-14B-GGUF
-  qwen3-14b:
-    name: "Qwen3-14B (Q4_K_M)"
-    cmd: |
-      ${server} \
-        --port ${PORT} \
-        --model ${models_dir}/Qwen3-14B-Q4_K_M.gguf \
-        --ctx-size 8192 \
-        --n-gpu-layers 99 \
-        --flash-attn on \
-        --jinja \
-        --cache-type-k q8_0 --cache-type-v q4_0 \
-        --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 \
-        --reasoning off
-    ttl: 300
-    aliases:
-      - "qwen3:14b"
