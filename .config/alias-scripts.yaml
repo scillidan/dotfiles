@@ -2,22 +2,20 @@
 
 gh-del-workflow-run: bash gh-del-workflow-run.sh
 gh-disable-workflow: bash gh-disable-workflow.sh
-abbr: bash llm-abbreviate.sh
-cmnt: bash llm-comment.sh
-expl: bash llm-explain.sh
-gmmr: bash llm-grammar.sh
-sum: bash llm-summarize.sh
-trans: bash llm-translate.sh
-tranx: bash llm-translate-stdin.sh
-lambda: bash llm-lambda-replace.sh
-abbrd: bash deepseek-abbreviate.sh
-cmntd: bash deepseek-comment.sh
-expld: bash deepseek-explain.sh
-gmmrd: bash deepseek-grammar.sh
-sumd: bash deepseek-summarize.sh
-transd: bash deepseek-translate.sh
-lambdad: bash deepseek-lambda-replace.sh
-tranh: bash hy-translate.sh
+abbr: bash llm.sh --host http://localhost:8010 --task abbreviate --model gemma-3-4b-it-qat
+abbrd: bash llm.sh --task abbreviate --model deepseek-flash
+cmnt: bash llm.sh --host http://localhost:8010 --task comment --model mistral-7b-instruct-v0.3
+cmntd: bash llm.sh --task comment --model deepseek-flash
+expl: bash llm.sh --host http://localhost:8010 --task explain --model gemma-3-4b-it-qat
+expld: bash llm.sh --task explain --model deepseek-flash
+gmmr: bash llm.sh --host http://localhost:8010 --task grammar --model gemma-2b-coedit
+gmmrd: bash llm.sh --task grammar --model deepseek-flash
+sum: bash llm.sh --host http://localhost:8010 --task summarize --model gemma-3-12b-it
+sumd: bash llm.sh --task summarize --model deepseek-flash
+trans: bash llm.sh --host http://localhost:8010 --task translate --model gemma-3-4b-it-qat
+transd: bash llm.sh --task translate --model deepseek-flash
+tranh: bash llm.sh --host http://localhost:8010 --task translate --model hy-mt3-1.8b
+lambda: bash llm.sh --host http://localhost:8010 --task lambda-replace --model gemma-3-4b-it-qat
 ob: bash urls-open.sh
 ptf: bash puzz_transform.sh
 psort: bash puzz_sort.sh
