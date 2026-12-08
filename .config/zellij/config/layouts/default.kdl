@@ -1,11 +1,9 @@
-// Default layout for Zellij 0.46: one shell in ~/Downloads, day-to-day use.
-// Swap layouts were removed; Ctrl-g Space now does nothing.
 layout {
     default_tab_template {
         children
     }
 
     tab focus=true {
-        pane cwd="~/Downloads"
+        pane cwd="${USERHOME}/Downloads"
     }
 }

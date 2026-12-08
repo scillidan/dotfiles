@@ -1,7 +1,3 @@
-// Zellij theme pair for terminal-theme-switch: `zellij action set-dark-theme`
-// and `set-light-theme` switch between these two.
-// Colours come from the old tmux config (Share/caches/dotfiles.arch/.tmux.conf)
-// so the switcher produces the same look as the rest of the toolchain.
 themes {
     vanta-dark {
         fg "#f8fafc"

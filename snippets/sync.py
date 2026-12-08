@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
-"""Sync snippets from src/ into Sublime Text and nvim (LuaSnip) targets.
+# /// script
+# requires-python = ">=3.11"
+# ///
 
-  src/sublime-text/*.sublime-snippet  -> copied to Sublime, converted for nvim
-  src/neovim/<ft>.json|.lua           -> nvim only (copied verbatim; ft = filename stem)
-  src/neovim/*.sublime-snippet        -> nvim only (converted)
-  src/scope-map.toml                  -> sublime <scope> -> vim filetype
+"""Single source of truth for editor snippets; `just sync` generates both targets.
 
-Targets are generated, do not edit them. Usage: sync.py [sync|list|init]
+Sources:
+  src/sublime-text/*.sublime-snippet  -> Sublime (copy), nvim (convert)
+  src/neovim/<ft>.json|.lua           -> nvim only, verbatim (VSCode / LuaSnip)
+  src/neovim/*.sublime-snippet        -> nvim only, converted
+  src/scope-map.toml                  -> sublime <scope> -> vim ft (missing = error)
+
+Generated, do not edit (`just sync` overwrites):
+  ../.config/sublime-text/Packages/User/Snippets/
+  ../.config/nvim/snippets/           -> package.json, user/<ft>.json, lua/<ft>.lua
+                                         (LuaSnip from_vscode / from_lua)
+
+Usage: sync.py [sync|list|init]
 """
 
 import json

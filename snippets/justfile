@@ -1,12 +1,13 @@
-py := if os() == 'windows' { 'python' } else { 'python3' }
-
 default: sync
 
+# sync src/ -> both targets
 sync:
-    {{py}} sync.py
+    uv run sync.py
 
+# show what lives where
 list:
-    {{py}} sync.py list
+    uv run sync.py list
 
+# one-time: adopt snippets already sitting in the target dirs
 init:
-    {{py}} sync.py init
+    uv run sync.py init

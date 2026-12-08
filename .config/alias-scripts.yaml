@@ -63,3 +63,6 @@ oc: opencode-theme --continue $* & reset
 
 ## yazi
 y: yazi-cd $* && reset
+
+## Zellij
+zjs: zellij-session .

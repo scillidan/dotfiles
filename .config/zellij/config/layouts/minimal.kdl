@@ -1,11 +1,9 @@
 // Minimal layout: zjstatus bar only (mode, tabs, session), no sysstat polling.
-// Nothing else is fixed here, so tabs are opened as needed and keep the tab name
-// from zellij.lua (cwd leaf) unless renamed.
 layout {
     default_tab_template {
         children
         pane size=1 borderless=true {
-            plugin location="file:~/Share/dotfiles/.config/zellij/plugins/zjstatus.wasm" {
+            plugin location="file:${USERHOME}/Share/dotfiles/.config/zellij/plugins/zjstatus.wasm" {
                 format_left "{mode}{tabs}"
                 format_right "#[fg=#22c55e,bold]{session}"
                 format_space ""
@@ -38,6 +36,6 @@ layout {
     }
 
     tab focus=true {
-        pane cwd="~/Downloads"
+        pane cwd="${USERHOME}/Downloads"
     }
 }

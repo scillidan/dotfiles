@@ -8,5 +8,5 @@ require("toggleterm").setup({
   size = vim.o.columns * 0.1,
   open_mapping = [[<c-\>]],
   shell = vim.o.shell,
-  shellcmdflag = userhome and ("/k " .. userhome .. "/Share/dotfiles.win/.config/clink/init.cmd") or "/k",
+  shellcmdflag = userhome and ("/k " .. userhome .. "/Share/dotfiles_win/.config/clink/init.cmd") or "/k",
 })
