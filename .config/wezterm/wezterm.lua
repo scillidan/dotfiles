@@ -215,7 +215,7 @@ if wezterm.target_triple == "x86_64-pc-windows-msvc" then
 	config.default_prog = {
 		"cmd.exe",
 		"/k",
-		user .. "\\Share\\dotfiles.win\\Scoop\\clink\\init.cmd",
+		user .. "\\Share\\dotfiles.win\\.config\\clink\\init.cmd",
 	}
 	table.insert(config.keys, { key = "c", mods = "ALT", action = wezterm.action.SendString("tere.bat\r")	})
 end
