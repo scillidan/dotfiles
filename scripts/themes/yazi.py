@@ -9,6 +9,7 @@ from paths import STATE
 from toml import set_keys
 
 NAME = "yazi"
+KIND = "launcher"
 MECHANISM = "YAZI_CONFIG_HOME -> state/yazi/<appearance>"
 COPIED = ("yazi.toml", "keymap.toml", "init.lua", "package.toml")
 

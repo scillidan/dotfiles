@@ -3,6 +3,7 @@
 import shutil
 
 NAME = "opencode"
+KIND = "launcher"
 MECHANISM = "OPENCODE_CLI_CONFIG_CONTENT"
 
 

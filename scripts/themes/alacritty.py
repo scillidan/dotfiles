@@ -8,6 +8,7 @@ from fs import replace
 from paths import DOTFILES, STATE
 
 NAME = "alacritty"
+KIND = "launcher"
 MECHANISM = "--option general.import=['state/alacritty.toml']"
 THEMES = os.path.join(DOTFILES, ".config", "alacritty", "themes")
 USER_CONFIG = os.path.join(DOTFILES, ".config", "alacritty", "alacritty.toml")

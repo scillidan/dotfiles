@@ -8,6 +8,7 @@ from paths import STATE
 from toml import set_keys
 
 NAME = "eilmeldung"
+KIND = "launcher"
 MECHANISM = "-c state/eilmeldung"
 
 

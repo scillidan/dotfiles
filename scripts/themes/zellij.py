@@ -4,6 +4,7 @@ import shutil
 import subprocess
 
 NAME = "zellij"
+KIND = "action"
 MECHANISM = "zellij --session ... action set-<appearance>-theme"
 
 

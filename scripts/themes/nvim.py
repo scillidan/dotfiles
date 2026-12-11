@@ -5,6 +5,7 @@ import os
 from paths import DOTFILES
 
 NAME = "nvim"
+KIND = "live"
 MECHANISM = "themes.toml mode + OS appearance"
 CONFIG = os.path.join(DOTFILES, ".config", "nvim", "lua", "config", "theme.lua")
 

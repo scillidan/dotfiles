@@ -59,7 +59,7 @@ def names_line(app):
 def show_list():
     for app in APPS:
         status = "enabled" if app.detect() else "missing"
-        print(f"{app.NAME:<11} {status:<8} {app.MECHANISM}")
+        print(f"{app.NAME:<11} {app.KIND:<9} {status:<8} {app.MECHANISM}")
 
 
 def show_config(apps, value):

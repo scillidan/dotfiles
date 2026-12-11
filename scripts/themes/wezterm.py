@@ -5,6 +5,7 @@ import os
 from paths import DOTFILES
 
 NAME = "wezterm"
+KIND = "live"
 MECHANISM = "themes.toml mode + window appearance"
 CONFIG = os.path.join(DOTFILES, ".config", "wezterm", "wezterm.lua")
 
