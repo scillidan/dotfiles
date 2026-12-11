@@ -1,0 +1,14 @@
+version = 1
+mode = "system"                # system | dark | light
+disabled = ["alacritty"]       # integrations that must not run
+
+# Names the generated overlays carry (Yazi, eilmeldung).
+# WezTerm and Neovim pass their own scheme names from their configs.
+[themes]
+dark = "flexoki-dark"
+light = "flexoki-light"
+
+# Parked Alacritty bridge: theme files next to this table's directory.
+[themes.alacritty]
+dark = "dark.toml"
+light = "light.toml"

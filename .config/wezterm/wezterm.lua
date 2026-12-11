@@ -100,7 +100,7 @@ config.use_fancy_tab_bar = false
 config.warn_about_missing_glyphs = false
 
 config.disable_default_key_bindings = true
-config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 500 }
+config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
 
 config.keys = {
 	{ key = "F11", mods = "NONE", action = wezterm.action.ToggleFullScreen },
