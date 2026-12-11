@@ -86,6 +86,11 @@ gc: git commit
 gcm: git commit -m
 gp: git push
 
+## gitmsg
+gmg: gitmsg
+gmgc: gitmsg --commit
+gmge: gitmsg --edit
+
 ## gli-leaks
 gls: gitleaks dir
 

@@ -2,6 +2,11 @@
 
 gh-del-workflow-run: bash gh-del-workflow-run.sh
 gh-disable-workflow: bash gh-disable-workflow.sh
+ob: bash urls-open.sh
+ptf: bash puzz_transform.sh
+psort: bash puzz_sort.sh
+
+## LLM
 abbr: bash llm.sh --host http://localhost:8010 --task abbreviate --model gemma-3-4b-it-qat
 abbrd: bash llm.sh --task abbreviate --model deepseek-flash
 cmnt: bash llm.sh --host http://localhost:8010 --task comment --model mistral-7b-instruct-v0.3
@@ -14,11 +19,10 @@ sum: bash llm.sh --host http://localhost:8010 --task summarize --model gemma-3-1
 sumd: bash llm.sh --task summarize --model deepseek-flash
 trans: bash llm.sh --host http://localhost:8010 --task translate --model gemma-3-4b-it-qat
 transd: bash llm.sh --task translate --model deepseek-flash
-tranh: bash llm.sh --host http://localhost:8010 --task translate --model hy-mt3-1.8b
+transh: bash llm.sh --host http://localhost:8010 --task translate --model hy-mt3-1.8b
 lambda: bash llm.sh --host http://localhost:8010 --task lambda-replace --model gemma-3-4b-it-qat
-ob: bash urls-open.sh
-ptf: bash puzz_transform.sh
-psort: bash puzz_sort.sh
+cmts: git add -p && bash llm.sh --host http://localhost:8010 --task commit --model commit-splitter-4b | clip
+cmtc: git add -p && bash llm.sh --host http://localhost:8010 --task commit --model commitcraft-0.5b | clip
 
 ## alacrity
 ala: alacritty-command

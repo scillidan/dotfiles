@@ -8,27 +8,23 @@ macros:
   server: "llama-server.exe"
 
 models:
-  # https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF
-  hy-mt3-1.8b:
-    name: "Hy-MT3 1.8B (Q4_K_M)"
+  commitcraft-0.5b:
+    # https://huggingface.co/mradermacher/commitcraft-0.5b-GGUF
+    name: "Commitcraft 0.5B (Q4_K_M, CPU)"
     cmd: |
       ${server} \
         --port ${PORT} \
-        --model ${models_dir}/Hy-MT3-1.8B-Q4_K_M.gguf \
-        --ctx-size 8192 \
-        -ngl 0 \
-        --threads 8 \
-        --flash-attn on \
-        --jinja \
-        --cache-type-k q8_0 --cache-type-v q4_0 \
-        --temp 0.7 --top-p 0.6 --top-k 20 --min-p 0.0 --repeat-penalty 1.05 \
-        --n-predict 4096
-    ttl: 600
+        --model ${models_dir}/commitcraft-0.5b.Q4_K_M.gguf \
+        --ctx-size 4096 \
+        --threads $(nproc) \
+        --temp 0.7 --top-p 0.8 --top-k 20 --repeat-penalty 1.1
+    ttl: 300
     aliases:
-      - "hy-mt3:1.8b"
+      - "commit"
+      - "commitcraft:0.5b"
 
-  # https://huggingface.co/gnokit/gemma_2b_coedit
   gemma-2b-coedit:
+    # https://huggingface.co/gnokit/gemma_2b_coedit
     name: "Gemma 2B CoEdit (Q4_K_M)"
     cmd: |
       ${server} \
@@ -44,4 +40,25 @@ models:
         --n-predict 512
     ttl: 600
     aliases:
+      - "grammar"
       - "gemma2:coedit"
+
+  hy-mt3-1.8b:
+    # https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF
+    name: "Hy-MT3 1.8B (Q4_K_M)"
+    cmd: |
+      ${server} \
+        --port ${PORT} \
+        --model ${models_dir}/Hy-MT3-1.8B-Q4_K_M.gguf \
+        --ctx-size 8192 \
+        -ngl 0 \
+        --threads 8 \
+        --flash-attn on \
+        --jinja \
+        --cache-type-k q8_0 --cache-type-v q4_0 \
+        --temp 0.7 --top-p 0.6 --top-k 20 --min-p 0.0 --repeat-penalty 1.05 \
+        --n-predict 4096
+    ttl: 600
+    aliases:
+      - "translate"
+      - "hy-mt3:1.8b"
