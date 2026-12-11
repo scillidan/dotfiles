@@ -1,35 +1,33 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
-local dark_scheme = "Dark"
+local dark_scheme = "flexoki-dark"
 local light_scheme = "flexoki-light"
 
 -- terminal-theme-switch owns the shared theme state and the cycle key.
+-- The package lives wherever TERMINAL_THEME_SWITCH_HOME says; this machine
+-- keeps it under Share/projs.
+local tts_home = os.getenv("TERMINAL_THEME_SWITCH_HOME")
+if not tts_home or tts_home == "" then
+	local userhome = os.getenv("USERHOME") or os.getenv("HOME") or ""
+	if wezterm.target_triple == "x86_64-pc-windows-msvc" then
+		tts_home = userhome .. "\\Share\\projs\\terminal-theme-switch"
+	else
+		tts_home = userhome .. "/Share/projs/terminal-theme-switch"
+	end
+end
 local theme
 do
-	local path_args
-	if wezterm.target_triple == "x86_64-pc-windows-msvc" then
-		path_args = { "cmd.exe", "/c", "terminal-theme-switch", "path" }
-	else
-		path_args = { "terminal-theme-switch", "path" }
-	end
-	local called, ok, out, err = pcall(wezterm.run_child_process, path_args)
-	if not called then
-		wezterm.log_error("terminal-theme-switch: " .. tostring(ok))
-	elseif ok and out and out ~= "" then
-		local loaded, chunk, load_err = pcall(loadfile, out:gsub("%s+$", "") .. "/integrations/wezterm.lua")
-		if loaded and chunk then
-			local ok_chunk, mod = pcall(chunk)
-			if ok_chunk then
-				theme = mod
-			else
-				wezterm.log_error("terminal-theme-switch: " .. tostring(mod))
-			end
+	local loaded, chunk, load_err = pcall(loadfile, tts_home .. "/integrations/wezterm.lua")
+	if loaded and chunk then
+		local ok_chunk, mod = pcall(chunk)
+		if ok_chunk then
+			theme = mod
 		else
-			wezterm.log_error("terminal-theme-switch: " .. tostring(load_err))
+			wezterm.log_error("terminal-theme-switch: " .. tostring(mod))
 		end
-	elseif err and err ~= "" then
-		wezterm.log_error("terminal-theme-switch: " .. tostring(err))
+	else
+		wezterm.log_error("terminal-theme-switch: " .. tostring(load_err))
 	end
 end
 
@@ -246,7 +244,7 @@ wezterm.on("format-tab-title", function(tab)
 end)
 
 if theme then
-	local ok, err = pcall(theme.setup, config, { dark = dark_scheme, light = light_scheme })
+	local ok, err = pcall(theme.setup, config, { dark = dark_scheme, light = light_scheme }, { home = tts_home })
 	if not ok then
 		wezterm.log_error("terminal-theme-switch: " .. tostring(err))
 	end

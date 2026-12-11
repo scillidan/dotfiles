@@ -1,23 +1,21 @@
 local M = {}
 
-local function plugin_path()
-  local ok, result = pcall(function()
-    return vim.system({ "terminal-theme-switch", "path" }, { text = true }):wait()
-  end)
-  if ok and result.code == 0 then
-    return vim.trim(result.stdout)
+local home = vim.env.TERMINAL_THEME_SWITCH_HOME
+if not home or home == "" then
+  local userhome = vim.env.USERHOME or vim.env.HOME or ""
+  if vim.fn.has("win32") == 1 then
+    home = userhome .. "\\Share\\projs\\terminal-theme-switch"
+  else
+    home = userhome .. "/Share/projs/terminal-theme-switch"
   end
 end
 
 local integration
-local path = plugin_path()
-if path and path ~= "" then
-  local ok, mod = pcall(dofile, path .. "/integrations/nvim.lua")
-  if ok then
-    integration = mod
-  else
-    vim.notify("terminal-theme-switch: " .. tostring(mod), vim.log.levels.ERROR)
-  end
+local ok, mod = pcall(dofile, home .. "/integrations/nvim.lua")
+if ok then
+  integration = mod
+else
+  vim.notify("terminal-theme-switch: " .. tostring(mod), vim.log.levels.ERROR)
 end
 
 function M.cycle()
@@ -28,7 +26,7 @@ end
 
 function M.setup(opts)
   if integration then
-    integration.setup(opts)
+    integration.setup(vim.tbl_extend("force", { home = home }, opts or {}))
   end
 end
 
