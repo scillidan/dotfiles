@@ -4,7 +4,7 @@
 local M = {}
 
 local dotfiles = (vim.env.USERHOME or vim.env.HOME or "") .. "/Share/dotfiles"
-local themes_config = dotfiles .. "/scripts/data/themes.toml"
+local themes_config = dotfiles .. "/scripts/themes/data/themes.toml"
 local is_windows = vim.fn.has("win32") == 1
 
 local last_appearance

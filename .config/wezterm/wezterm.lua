@@ -7,7 +7,7 @@ local config = wezterm.config_builder()
 -- reads the mode and colour names from data/themes.toml and asks WezTerm for
 -- the window appearance. No subprocess, no generated state.
 local dotfiles = (os.getenv("USERHOME") or os.getenv("HOME") or "") .. "/Share/dotfiles"
-local theme_config = dotfiles .. "/scripts/data/themes.toml"
+local theme_config = dotfiles .. "/scripts/themes/data/themes.toml"
 
 local function theme_name(app, which)
 	local file = io.open(theme_config, "r")

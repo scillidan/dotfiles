@@ -1,2 +1,3 @@
 .config/opencode/service.json
-scripts/data/state/
+scripts/themes/data/state/
+__pycache__/

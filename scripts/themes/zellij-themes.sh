@@ -7,12 +7,12 @@ set -eu
 self=$0
 case $self in */*) ;; *) self=$(command -v "$self") ;; esac
 dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd -P)
-. "$dir/lib/theme-shell.sh"
+. "$dir/theme-shell.sh"
 
 theme=system
 while [ "$#" -gt 0 ]; do
     case $1 in
-    --config) exec "$themes_python" "$dir/lib/themes.py" config zellij ;;
+    --config) exec "$themes_python" "$dir/theme.py" config zellij ;;
     --theme) [ "$#" -ge 2 ] || { echo "zellij-themes: --theme needs a value" >&2; exit 2; }; theme=$2; shift 2 ;;
     --theme=*) theme=${1#*=}; shift ;;
     *) break ;;

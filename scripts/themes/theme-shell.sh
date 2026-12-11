@@ -1,5 +1,5 @@
 # Sourced by ../*-themes.sh after they resolve their own directory.
-# Defines themes(), which runs lib/themes.py with a usable Python.
+# Defines themes(), which runs lib/theme.py with a usable Python.
 
 themes_python=${THEMES_PYTHON:-}
 if [ -z "$themes_python" ]; then
@@ -14,5 +14,5 @@ if [ -z "$themes_python" ]; then
 fi
 
 themes() {
-    "$themes_python" "$dir/lib/themes.py" "$@"
+    "$themes_python" "$dir/theme.py" "$@"
 }
