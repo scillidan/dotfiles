@@ -263,6 +263,21 @@ config.keys = {
 		action = wezterm.action_callback(function(window)
 			cycle_mode()
 			sync(window)
+			local mode = read_mode()
+			local appearance
+			if mode == "system" then
+				appearance = window:get_appearance():find("Dark") and "dark" or "light"
+			else
+				appearance = mode
+			end
+			pcall(function()
+				window:toast_notification(
+					"Theme",
+					mode .. " (" .. appearance .. ")",
+					nil,
+					2000
+				)
+			end)
 		end),
 	},
 	{ key = "c", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },

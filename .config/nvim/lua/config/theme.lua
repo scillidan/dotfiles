@@ -1,5 +1,5 @@
 -- Theme switching for Neovim.
--- Reads the mode and colour names from Share/dotfiles/scripts/data/themes.toml.
+-- Reads the mode and colour names from Share/dotfiles/scripts/themes/data/themes.toml.
 -- In system mode it asks the OS: the registry on Windows, the portal on Linux.
 local M = {}
 

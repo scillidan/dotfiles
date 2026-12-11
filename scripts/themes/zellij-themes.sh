@@ -1,5 +1,7 @@
 #!/bin/sh
 # Theme wrapper: retheme running Zellij sessions for this run.
+# New sessions already follow themes.kdl (theme_dark/theme_light) and the
+# terminal's reported scheme; only live sessions need this.
 #   --theme system|dark|light   (default: system)
 #   --config                    print the theme names and command, then exit
 set -eu
