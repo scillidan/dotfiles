@@ -154,7 +154,8 @@ rmy: trash
 wssh: wezterm ssh
 
 ## yazi
-yau: ya pkg delete
+ypd: ya pkg delete
+ypu: ya pkg upgrade
 
 ## Zellij
 zj: zellij

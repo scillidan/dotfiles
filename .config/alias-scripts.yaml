@@ -25,10 +25,11 @@ cmts: git add -p && bash llm.sh --host http://localhost:8010 --task commit --mod
 cmtc: git add -p && bash llm.sh --host http://localhost:8010 --task commit --model commitcraft-0.5b | clip
 
 ## alacrity
-ala: alacritty-command
+ala: bash alacritty-themes.sh
+alc: bash alacritty-command.sh
 
 ## eilmeldung
-elm: eilmeldung-theme
+elm: bash eilmeldung-themes.sh
 
 ## fzf
 fg: bash fzf-ripgrep.sh --search
@@ -60,13 +61,13 @@ ntfy: gh-notify -ap -n 10
 tidy: gh-tidy
 
 ## Neovide
-nvd: bash _neovide.sh
+nvd: bash neovide.sh
 
 ## terminal-theme-switch
-oc: opencode-theme --continue $* & reset
+oc: bash opencode-themes.sh --continue $* & reset
 
 ## yazi
 y: yazi-cd $* && reset
 
 ## Zellij
-zjs: zellij-session .
+zjs: bash zellij-session.sh
