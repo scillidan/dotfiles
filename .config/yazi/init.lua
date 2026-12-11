@@ -2,7 +2,7 @@ local is_unix = (package.config:sub(1, 1) == "/")
 local is_windows = (package.config:sub(1, 1) == "\\")
 local is_termux = os.getenv("TERMUX_VERSION") ~= nil
 
-ya.emit("plugin", { "bifold", "bf_activate" })
+-- ya.emit("plugin", { "bifold", "bf_activate" })  -- start single-pane; toggle with the keymap
 
 require("close-and-restore-tab"):setup()
 require("responsive-layout"):setup {
@@ -15,7 +15,7 @@ require("copy-file-contents"):setup({
 	append_char = "\n",
 	notification = true,
 })
-require("initial-cwd"):setup()
+-- initial-cwd disabled: it never captured the start directory in current Yazi.
 require("zoxide-add"):setup()
 require("bookmarks"):setup({
 	last_directory = { enable = false, persist = false, mode = "dir" },

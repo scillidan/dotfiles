@@ -3,9 +3,9 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 
 -- Theme switching -------------------------------------------------------------
--- The wrappers live in Share/dotfiles/scripts (see *-themes.sh); this config
--- reads the mode and colour names from data/themes.toml and asks WezTerm for
--- the window appearance. No subprocess, no generated state.
+-- The wrappers live in Share/dotfiles/scripts/themes (*-themes.sh); this config
+-- reads the mode and colour names from themes/data/themes.toml and asks WezTerm
+-- for the window appearance. No subprocess, no generated state.
 local dotfiles = (os.getenv("USERHOME") or os.getenv("HOME") or "") .. "/Share/dotfiles"
 local theme_config = dotfiles .. "/scripts/themes/data/themes.toml"
 
@@ -84,6 +84,38 @@ local function sync(window)
 		overrides.color_scheme = scheme
 		window:set_config_overrides(overrides)
 	end
+end
+
+local NEXT_MODE = { system = "dark", dark = "light", light = "system" }
+
+-- LEADER+SHIFT+C: write the next mode to themes.toml and apply it now.
+local function cycle_mode()
+	local file = io.open(theme_config, "r")
+	if not file then
+		return
+	end
+	local text = file:read("a")
+	file:close()
+	local target = NEXT_MODE[read_mode()] or "dark"
+	local newline = text:find("\r\n", 1, true) and "\r\n" or "\n"
+	local out = {}
+	local replaced = false
+	for line in (text .. newline):gmatch("(.-)" .. newline) do
+		if not replaced and line:match("^%s*mode%s*=") then
+			line = line:gsub('"[^"]*"', '"' .. target .. '"', 1)
+			replaced = true
+		end
+		out[#out + 1] = line
+	end
+	if not replaced then
+		return
+	end
+	file = io.open(theme_config, "w")
+	if not file then
+		return
+	end
+	file:write(table.concat(out, newline))
+	file:close()
 end
 
 -- QuickSelect patterns: tmux-thumbs replacement.
@@ -227,6 +259,12 @@ config.keys = {
 	-- Panes, zoom, and tab navigation live in Zellij now (see
 	-- Share/caches/dotfiles/wezterm/retired-keys.md); only the WezTerm-only
 	-- workspace actions stay here.
+	{ key = "C", mods = "LEADER|SHIFT",
+		action = wezterm.action_callback(function(window)
+			cycle_mode()
+			sync(window)
+		end),
+	},
 	{ key = "c", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
 	{ key = "7", mods = "LEADER|SHIFT", action = wezterm.action({ CloseCurrentTab = { confirm = true } }) },
 	{ key = "a", mods = "LEADER|CTRL", action = wezterm.action({ SendString = "\x01" }) },

@@ -27,10 +27,6 @@ system | dark | light) ;;
     ;;
 esac
 
-theme_file=$(themes alacritty --theme "$theme")
-config=${ALACRITTY_CONFIG:-$dir/../../.config/alacritty/alacritty.toml}
+launch=$(themes alacritty --theme "$theme")
 
-exec alacritty \
-    --config-file "$config" \
-    --option="general.import=['$theme_file']" \
-    "$@"
+exec alacritty --config-file "$launch" "$@"

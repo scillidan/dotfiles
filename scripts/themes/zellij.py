@@ -5,7 +5,7 @@ import subprocess
 
 NAME = "zellij"
 KIND = "action"
-MECHANISM = "zellij --session ... action set-<appearance>-theme"
+MECHANISM = "live sessions: action set-<appearance>-theme (new ones: themes.kdl)"
 
 
 def detect():
@@ -13,7 +13,10 @@ def detect():
 
 
 def config_lines(value):
-    return [f"args:    zellij --session <name> action set-{value}-theme"]
+    return [
+        "new:     themes.kdl theme_dark/theme_light",
+        f"live:    zellij --session <name> action set-{value}-theme",
+    ]
 
 
 def prepare(value):

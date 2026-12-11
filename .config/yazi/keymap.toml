@@ -114,12 +114,6 @@ on   = ["s", "p"]
 run  = "plugin fd-fzf preview"
 desc = "Jump to directory (preview)"
 
-## initial-cwd
-[[mgr.prepend_keymap]]
-on   = [ "g", " " ]
-run  = "plugin initial-cwd"
-desc = "Go to initial directory"
-
 ## clipboard-jump
 [[mgr.prepend_keymap]]
 on   = [ "g", "p" ]
