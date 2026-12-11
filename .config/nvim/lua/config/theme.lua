@@ -70,6 +70,10 @@ function M.setup(opts)
 		)
 		return
 	end
+	-- Seed data/state/appearance on a fresh checkout.
+	if not saved_appearance() then
+		vim.system(command_args("apply"), { text = true }):wait()
+	end
 	last_appearance = saved_appearance() or "dark"
 	apply(last_appearance)
 
