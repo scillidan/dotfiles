@@ -1,0 +1,15 @@
+# Themes for the *-themes.sh wrappers in this directory's parent.
+#
+# mode = system follows the OS (and WezTerm's report when it is running).
+# dark/light are the names each app expects; override per app under
+# [themes.<app>]. Alacritty gets file names from .config/alacritty/themes.
+
+mode = "system"
+
+[themes]
+dark = "flexoki-dark"
+light = "flexoki-light"
+
+[themes.alacritty]
+dark = "dark.toml"
+light = "light.toml"

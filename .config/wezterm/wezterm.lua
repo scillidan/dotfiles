@@ -1,34 +1,77 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
-local dark_scheme = "flexoki-dark"
+local dark_scheme = nil            -- nil keeps WezTerm's built-in dark palette
 local light_scheme = "flexoki-light"
 
--- terminal-theme-switch owns the shared theme state and the cycle key.
--- The package lives wherever TERMINAL_THEME_SWITCH_HOME says; this machine
--- keeps it under Share/projs.
-local tts_home = os.getenv("TERMINAL_THEME_SWITCH_HOME")
-if not tts_home or tts_home == "" then
-	local userhome = os.getenv("USERHOME") or os.getenv("HOME") or ""
-	if wezterm.target_triple == "x86_64-pc-windows-msvc" then
-		tts_home = userhome .. "\\Share\\projs\\terminal-theme-switch"
-	else
-		tts_home = userhome .. "/Share/projs/terminal-theme-switch"
+-- Theme switching -------------------------------------------------------------
+-- The wrappers live in Share/dotfiles/scripts (see *-themes.sh); this config
+-- only reads the generated appearance and calls lib/themes.py on change.
+local dotfiles = (os.getenv("USERHOME") or os.getenv("HOME") or "") .. "/Share/dotfiles"
+local theme_state = dotfiles .. "/scripts/data/state"
+local theme_script = dotfiles .. "/scripts/lib/themes.py"
+local is_windows = wezterm.target_triple == "x86_64-pc-windows-msvc"
+
+local function read_line(path)
+	local file = io.open(path, "r")
+	if not file then
+		return nil
+	end
+	local value = file:read("l")
+	file:close()
+	return value
+end
+
+local function read_mode()
+	local value = read_line(theme_state .. "/mode")
+	if value == "dark" or value == "light" then
+		return value
+	end
+	return "system"
+end
+
+local function theme_command(...)
+	if is_windows then
+		return { "cmd.exe", "/c", "python", theme_script, ... }
+	end
+	return { "python3", theme_script, ... }
+end
+
+local function theme_run(...)
+	local called, ok, _, stderr = pcall(wezterm.run_child_process, theme_command(...))
+	if not called then
+		wezterm.log_error("themes: " .. tostring(ok))
+		return false
+	end
+	if not ok then
+		wezterm.log_error("themes: " .. tostring(stderr))
+		return false
+	end
+	return true
+end
+
+local function sync(window)
+	local mode = read_mode()
+	local applied = read_line(theme_state .. "/appearance")
+	local appearance = mode
+	if mode == "system" then
+		appearance = window:get_appearance():find("Dark") and "dark" or "light"
+	end
+	local scheme = appearance == "light" and light_scheme or dark_scheme
+	local overrides = window:get_config_overrides() or {}
+	if overrides.color_scheme ~= scheme then
+		overrides.color_scheme = scheme
+		window:set_config_overrides(overrides)
+	end
+	-- WezTerm sees the OS appearance first-hand; refresh the state when it differs.
+	if mode == "system" and applied ~= appearance then
+		theme_run("apply", "--observed", appearance)
 	end
 end
-local theme
-do
-	local loaded, chunk, load_err = pcall(loadfile, tts_home .. "/integrations/wezterm.lua")
-	if loaded and chunk then
-		local ok_chunk, mod = pcall(chunk)
-		if ok_chunk then
-			theme = mod
-		else
-			wezterm.log_error("terminal-theme-switch: " .. tostring(mod))
-		end
-	else
-		wezterm.log_error("terminal-theme-switch: " .. tostring(load_err))
-	end
+
+local function theme_cycle(window)
+	theme_run("cycle")
+	sync(window)
 end
 
 -- QuickSelect patterns: tmux-thumbs replacement.
@@ -243,11 +286,19 @@ wezterm.on("format-tab-title", function(tab)
 	return title
 end)
 
-if theme then
-	local ok, err = pcall(theme.setup, config, { dark = dark_scheme, light = light_scheme }, { home = tts_home })
-	if not ok then
-		wezterm.log_error("terminal-theme-switch: " .. tostring(err))
-	end
-end
+config.color_scheme = dark_scheme
+table.insert(config.keys, {
+	key = "C",
+	mods = "LEADER|SHIFT",
+	action = wezterm.action_callback(function(window)
+		theme_cycle(window)
+	end),
+})
+wezterm.on("window-config-reloaded", function(window)
+	sync(window)
+end)
+wezterm.on("update-status", function(window)
+	sync(window)
+end)
 
 return config
