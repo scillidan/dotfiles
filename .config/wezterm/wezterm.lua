@@ -1,16 +1,56 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
-local dark_scheme = nil            -- nil keeps WezTerm's built-in dark palette
-local light_scheme = "flexoki-light"
 
 -- Theme switching -------------------------------------------------------------
 -- The wrappers live in Share/dotfiles/scripts (see *-themes.sh); this config
--- only reads the generated appearance and calls lib/themes.py on change.
+-- reads the names from data/themes.toml, the generated appearance from
+-- data/state, and calls lib/themes.py only when something changes.
 local dotfiles = (os.getenv("USERHOME") or os.getenv("HOME") or "") .. "/Share/dotfiles"
+local theme_config = dotfiles .. "/scripts/data/themes.toml"
 local theme_state = dotfiles .. "/scripts/data/state"
 local theme_script = dotfiles .. "/scripts/lib/themes.py"
 local is_windows = wezterm.target_triple == "x86_64-pc-windows-msvc"
+
+local function theme_name(app, which)
+	local file = io.open(theme_config, "r")
+	if not file then
+		return nil
+	end
+	local section
+	local global
+	local override
+	local override_set = false
+	for line in file:lines() do
+		local header = line:match("^%s*%[([^%]]+)%]%s*$")
+		if header then
+			section = header
+		else
+			local value = line:match("^%s*" .. which .. '%s*=%s*"([^"]*)"')
+			if value then
+				if section == "themes." .. app then
+					override, override_set = value, true
+				elseif section == "themes" and not global then
+					global = value
+				end
+			end
+		end
+	end
+	file:close()
+	if override_set then
+		if override ~= "" then
+			return override
+		end
+		return nil
+	end
+	if global and global ~= "" then
+		return global
+	end
+	return nil
+end
+
+local dark_scheme = theme_name("wezterm", "dark")       -- nil = built-in palette
+local light_scheme = theme_name("wezterm", "light") or "flexoki-light"
 
 local function read_line(path)
 	local file = io.open(path, "r")

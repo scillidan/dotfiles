@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Theme switching for the dotfiles scripts.
 
-Called by the *-themes.sh wrappers, which are the user-facing entry points:
+Human interface (see ../.justfile):
 
-    python lib/themes.py appearance          # dark | light
-    python lib/themes.py name yazi           # theme name for the current look
-    python lib/themes.py yazi                # prepare and print YAZI_CONFIG_HOME
-    python lib/themes.py eilmeldung          # prepare and print the -c dir
-    python lib/themes.py alacritty           # prepare and print the import file
-    python lib/themes.py zellij              # retheme live sessions
-    python lib/themes.py apply [--observed X]
-    python lib/themes.py cycle
-    python lib/themes.py set system|dark|light
+    just                # list apps that switch automatically
+    just config yazi    # paths, env values and colour names for an app
+
+Launcher interface (see ../*-themes.sh, all take --theme system|dark|light):
+
+    themes.py yazi   [--theme X]   # print YAZI_CONFIG_HOME
+    themes.py eilmeldung [--theme X]   # print the -c dir
+    themes.py alacritty [--theme X]    # print the import file
+    themes.py opencode  [--theme X]    # print the appearance
+    themes.py zellij    [--theme X]    # retheme live sessions
+
+Internal (WezTerm and Neovim triggers only):
+
+    themes.py apply [--observed dark|light]
+    themes.py cycle
 
 Config: ../data/themes.toml. Generated files: ../data/state/ (gitignored).
-
 Standard library only; works with native Windows python from Git Bash.
 """
 
@@ -34,11 +39,14 @@ STATE = SCRIPTS / "data" / "state"
 APPEARANCE_FILE = STATE / "appearance"
 MODE_FILE = STATE / "mode"
 
-REPO = DOTFILES
-ALACRITTY_THEMES = REPO / ".config" / "alacritty" / "themes"
-ALACRITTY_CONFIG = REPO / ".config" / "alacritty" / "alacritty.toml"
+ALACRITTY_THEMES = DOTFILES / ".config" / "alacritty" / "themes"
+ALACRITTY_CONFIG = DOTFILES / ".config" / "alacritty" / "alacritty.toml"
+WEZTERM_CONFIG = DOTFILES / ".config" / "wezterm" / "wezterm.lua"
+NVIM_CONFIG = DOTFILES / ".config" / "nvim" / "lua" / "config" / "theme.lua"
+
 MODES = ("system", "dark", "light")
 CYCLE = {"system": "dark", "dark": "light", "light": "system"}
+APPS = ("yazi", "eilmeldung", "alacritty", "opencode", "zellij", "wezterm", "nvim")
 
 
 # --- config ------------------------------------------------------------------
@@ -60,6 +68,7 @@ def mode():
 
 
 def theme_names(app):
+    """(dark, light) for an app: [themes.<app>] overrides [themes]."""
     themes = read_config().get("themes", {})
     for table in (themes.get(app), themes):
         if isinstance(table, dict):
@@ -72,9 +81,9 @@ def theme_names(app):
     return None, None
 
 
-def theme_name(app, appearance):
+def theme_name(app, value):
     dark, light = theme_names(app)
-    name = light if appearance == "light" else dark
+    name = light if value == "light" else dark
     if not name:
         raise SystemExit(f"themes: set [themes.{app}] dark/light in {CONFIG}")
     return name
@@ -87,7 +96,7 @@ def set_mode(value):
     newline = "\r\n" if "\r\n" in text else "\n"
     lines = text.splitlines()
     header = next(
-        (i for i, line in enumerate(lines) if line.strip().startswith("[")),
+        (index for index, line in enumerate(lines) if line.strip().startswith("[")),
         len(lines),
     )
     for index in range(header):
@@ -154,21 +163,20 @@ def cached_appearance():
     return value if value in ("dark", "light") else None
 
 
-def appearance(observed=None):
+def appearance(theme="system", observed=None):
+    if theme in ("dark", "light"):
+        return theme
     if observed in ("dark", "light"):
         return observed
-    current_mode = mode()
-    if current_mode != "system":
-        return current_mode
+    current = mode()
+    if current != "system":
+        return current
     return os_appearance() or cached_appearance() or "dark"
 
 
 def write_state(value):
     STATE.mkdir(parents=True, exist_ok=True)
-    for path, text in (
-        (APPEARANCE_FILE, f"{value}\n"),
-        (MODE_FILE, f"{mode()}\n"),
-    ):
+    for path, text in ((APPEARANCE_FILE, f"{value}\n"), (MODE_FILE, f"{mode()}\n")):
         temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
         temporary.write_text(text, encoding="utf-8", newline="")
         replace(temporary, path)
@@ -266,7 +274,7 @@ def set_keys(text, section, values):
     return newline.join(merged).rstrip() + newline
 
 
-# --- per-app actions ---------------------------------------------------------
+# --- per-app preparation -----------------------------------------------------
 
 
 def prepare_yazi(value):
@@ -348,7 +356,7 @@ def retheme_zellij(value):
 
 
 def apply(observed=None):
-    value = appearance(observed)
+    value = appearance(observed=observed)
     write_state(value)
     for prepare in (prepare_yazi, prepare_eilmeldung, prepare_alacritty):
         try:
@@ -359,40 +367,169 @@ def apply(observed=None):
     return value
 
 
+# --- detection and reporting -------------------------------------------------
+
+
+def detected(app):
+    if app == "yazi":
+        return (yazi_config_dir() / "theme.toml").is_file()
+    if app == "eilmeldung":
+        return (eilmeldung_config_dir() / "config.toml").is_file()
+    if app == "alacritty":
+        return ALACRITTY_THEMES.is_dir() and ALACRITTY_CONFIG.is_file()
+    if app == "opencode":
+        return shutil.which("opencode") is not None
+    if app == "zellij":
+        return shutil.which("zellij") is not None
+    if app == "wezterm":
+        return WEZTERM_CONFIG.is_file()
+    if app == "nvim":
+        return NVIM_CONFIG.is_file()
+    return False
+
+
+def mechanism(app):
+    return {
+        "yazi": "YAZI_CONFIG_HOME -> state/yazi/<appearance>",
+        "eilmeldung": "-c state/eilmeldung",
+        "alacritty": "--option general.import=['state/alacritty.toml']",
+        "opencode": "OPENCODE_CLI_CONFIG_CONTENT",
+        "zellij": "zellij --session ... action set-<appearance>-theme",
+        "wezterm": "reads state/appearance + state/mode",
+        "nvim": "reads state/appearance (1s timer)",
+    }[app]
+
+
+def names_line(app, value):
+    dark, light = theme_names(app)
+    shown = []
+    for label, name in (("dark", dark), ("light", light)):
+        if app == "wezterm" and name == "":
+            shown.append(f"{label}=<built-in>")
+        elif name:
+            shown.append(f"{label}={name}")
+    return f"{', '.join(shown) or '<unset>'}" + f"  (now: {value})"
+
+
+def config_lines(app, value):
+    if app == "yazi":
+        return [
+            f"config:  {yazi_config_dir() / 'theme.toml'}",
+            f"overlay: {STATE / 'yazi' / value}",
+            f"env:     YAZI_CONFIG_HOME={STATE / 'yazi' / value}",
+        ]
+    if app == "eilmeldung":
+        return [
+            f"config:  {eilmeldung_config_dir() / 'config.toml'}",
+            f"overlay: {STATE / 'eilmeldung'}",
+            f"args:    -c {STATE / 'eilmeldung'}",
+        ]
+    if app == "alacritty":
+        return [
+            f"themes:  {ALACRITTY_THEMES}",
+            f"config:  {ALACRITTY_CONFIG}",
+            f"import:  {STATE / 'alacritty.toml'}",
+            f"args:    --config-file {ALACRITTY_CONFIG} "
+            f"--option general.import=['{STATE / 'alacritty.toml'}']",
+        ]
+    if app == "opencode":
+        return [
+            'env:     OPENCODE_CLI_CONFIG_CONTENT={"theme":{"mode":"' + value + '"}}'
+        ]
+    if app == "zellij":
+        return ["args:    zellij --session <name> action set-" + value + "-theme"]
+    if app == "wezterm":
+        return [
+            f"state:   {APPEARANCE_FILE} (appearance), {MODE_FILE} (mode)",
+            f"config:  {WEZTERM_CONFIG}",
+            "key:     LEADER|SHIFT C = cycle",
+        ]
+    if app == "nvim":
+        return [
+            f"state:   {APPEARANCE_FILE} (1s timer)",
+            f"config:  {NVIM_CONFIG}",
+            "key:     config.theme.cycle()",
+        ]
+    return []
+
+
 # --- entry point -------------------------------------------------------------
 
 
+def take_theme(argv):
+    """Remove --theme/--theme=X from argv; return (theme, remaining)."""
+    theme = "system"
+    rest = []
+    index = 0
+    while index < len(argv):
+        arg = argv[index]
+        if arg == "--theme" and index + 1 < len(argv):
+            theme = argv[index + 1]
+            index += 2
+            continue
+        if arg.startswith("--theme="):
+            theme = arg.split("=", 1)[1]
+            index += 1
+            continue
+        rest.append(arg)
+        index += 1
+    if theme not in MODES:
+        raise SystemExit(
+            f"themes: --theme must be system, dark or light (got {theme!r})"
+        )
+    return theme, rest
+
+
 def main(argv):
-    action = argv[0] if argv else "appearance"
+    action = argv[0] if argv else "list"
+    theme, rest = take_theme(argv[1:])
+
+    if action == "list":
+        for name in APPS:
+            state = "enabled" if detected(name) else "missing"
+            print(f"{name:<11} {state:<8} {mechanism(name)}")
+        return
+
+    if action == "config":
+        value = appearance(theme)
+        targets = [name for name in rest if name in APPS] or list(APPS)
+        for name in targets:
+            print(name)
+            print(f"  names:   {names_line(name, value)}")
+            for line in config_lines(name, value):
+                print(f"  {line}")
+            status = "enabled" if detected(name) else "missing (not installed)"
+            print(f"  status:  {status}")
+            print()
+        return
+
+    value = appearance(theme)
     if action == "appearance":
-        print(appearance())
-    elif action == "name":
-        print(theme_name(argv[1], appearance()))
+        print(value)
     elif action == "yazi":
-        print(prepare_yazi(appearance()))
+        print(prepare_yazi(value))
     elif action == "eilmeldung":
-        print(prepare_eilmeldung(appearance()))
+        print(prepare_eilmeldung(value))
     elif action == "alacritty":
-        print(prepare_alacritty(appearance()))
+        print(prepare_alacritty(value))
+    elif action == "opencode":
+        print(value)
     elif action == "zellij":
-        retheme_zellij(appearance())
+        retheme_zellij(value)
     elif action == "apply":
         observed = None
-        if "--observed" in argv:
-            index = argv.index("--observed")
-            if index + 1 < len(argv):
-                observed = argv[index + 1]
+        if "--observed" in rest:
+            index = rest.index("--observed")
+            if index + 1 < len(rest):
+                observed = rest[index + 1]
         apply(observed)
     elif action == "cycle":
         set_mode(CYCLE[mode()])
         apply()
-    elif action == "set" and len(argv) > 1:
-        set_mode(argv[1])
-        apply()
     else:
         raise SystemExit(
-            "usage: appearance | name <app> | yazi | eilmeldung | alacritty | "
-            "zellij | apply [--observed dark|light] | cycle | set <mode>"
+            "usage: list | config [app...] | appearance | yazi | eilmeldung | "
+            "alacritty | opencode | zellij | apply | cycle"
         )
 
 

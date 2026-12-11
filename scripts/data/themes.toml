@@ -2,13 +2,21 @@
 #
 # mode = system follows the OS (and WezTerm's report when it is running).
 # dark/light are the names each app expects; override per app under
-# [themes.<app>]. Alacritty gets file names from .config/alacritty/themes.
+# [themes.<app>]. An empty name keeps the app's own default.
 
 mode = "system"
 
 [themes]
 dark = "flexoki-dark"
 light = "flexoki-light"
+
+[themes.wezterm]
+dark = ""                 # empty: keep WezTerm's built-in dark palette
+light = "flexoki-light"
+
+[themes.nvim]
+dark = "vanta"
+light = "lauds"
 
 [themes.alacritty]
 dark = "dark.toml"

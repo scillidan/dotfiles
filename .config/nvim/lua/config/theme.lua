@@ -4,11 +4,43 @@
 local M = {}
 
 local dotfiles = (vim.env.USERHOME or vim.env.HOME or "") .. "/Share/dotfiles"
+local themes_config = dotfiles .. "/scripts/data/themes.toml"
 local appearance_file = dotfiles .. "/scripts/data/state/appearance"
 local themes_script = dotfiles .. "/scripts/lib/themes.py"
 local is_windows = vim.fn.has("win32") == 1
 local last_appearance
 local schemes = {}
+
+local function theme_name(app, which)
+	local file = io.open(themes_config, "r")
+	if not file then
+		return nil
+	end
+	local section
+	local global
+	local override
+	local override_set = false
+	for line in file:lines() do
+		local header = line:match("^%s*%[([^%]]+)%]%s*$")
+		if header then
+			section = header
+		else
+			local value = line:match("^%s*" .. which .. '%s*=%s*"([^"]*)"')
+			if value then
+				if section == "themes." .. app then
+					override, override_set = value, true
+				elseif section == "themes" and not global then
+					global = value
+				end
+			end
+		end
+	end
+	file:close()
+	if override_set then
+		return override ~= "" and override or nil
+	end
+	return global ~= "" and global or nil
+end
 
 local function python()
 	return is_windows and "python" or "python3"
@@ -62,7 +94,10 @@ function M.cycle()
 end
 
 function M.setup(opts)
-	schemes = { dark = opts and opts.dark, light = opts and opts.light }
+	schemes = {
+		dark = theme_name("nvim", "dark") or (opts and opts.dark),
+		light = theme_name("nvim", "light") or (opts and opts.light),
+	}
 	if not schemes.dark or not schemes.light then
 		vim.notify(
 			"themes: setup({ dark = ..., light = ... }) required",
