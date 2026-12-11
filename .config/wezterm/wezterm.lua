@@ -4,13 +4,10 @@ local config = wezterm.config_builder()
 
 -- Theme switching -------------------------------------------------------------
 -- The wrappers live in Share/dotfiles/scripts (see *-themes.sh); this config
--- reads the names from data/themes.toml, the generated appearance from
--- data/state, and calls lib/themes.py only when something changes.
+-- reads the mode and colour names from data/themes.toml and asks WezTerm for
+-- the window appearance. No subprocess, no generated state.
 local dotfiles = (os.getenv("USERHOME") or os.getenv("HOME") or "") .. "/Share/dotfiles"
 local theme_config = dotfiles .. "/scripts/data/themes.toml"
-local theme_state = dotfiles .. "/scripts/data/state"
-local theme_script = dotfiles .. "/scripts/lib/themes.py"
-local is_windows = wezterm.target_triple == "x86_64-pc-windows-msvc"
 
 local function theme_name(app, which)
 	local file = io.open(theme_config, "r")
@@ -52,47 +49,31 @@ end
 local dark_scheme = theme_name("wezterm", "dark")       -- nil = built-in palette
 local light_scheme = theme_name("wezterm", "light") or "flexoki-light"
 
-local function read_line(path)
-	local file = io.open(path, "r")
-	if not file then
-		return nil
-	end
-	local value = file:read("l")
-	file:close()
-	return value
-end
-
 local function read_mode()
-	local value = read_line(theme_state .. "/mode")
-	if value == "dark" or value == "light" then
-		return value
+	local file = io.open(theme_config, "r")
+	if not file then
+		return "system"
+	end
+	local found = "system"
+	for line in file:lines() do
+		if line:match("^%s*%[") then
+			break
+		end
+		local value = line:match('^%s*mode%s*=%s*"([^"]*)"')
+		if value then
+			found = value
+			break
+		end
+	end
+	file:close()
+	if found == "dark" or found == "light" then
+		return found
 	end
 	return "system"
 end
 
-local function theme_command(...)
-	if is_windows then
-		return { "cmd.exe", "/c", "python", theme_script, ... }
-	end
-	return { "python3", theme_script, ... }
-end
-
-local function theme_run(...)
-	local called, ok, _, stderr = pcall(wezterm.run_child_process, theme_command(...))
-	if not called then
-		wezterm.log_error("themes: " .. tostring(ok))
-		return false
-	end
-	if not ok then
-		wezterm.log_error("themes: " .. tostring(stderr))
-		return false
-	end
-	return true
-end
-
 local function sync(window)
 	local mode = read_mode()
-	local applied = read_line(theme_state .. "/appearance")
 	local appearance = mode
 	if mode == "system" then
 		appearance = window:get_appearance():find("Dark") and "dark" or "light"
@@ -103,15 +84,6 @@ local function sync(window)
 		overrides.color_scheme = scheme
 		window:set_config_overrides(overrides)
 	end
-	-- WezTerm sees the OS appearance first-hand; refresh the state when it differs.
-	if mode == "system" and applied ~= appearance then
-		theme_run("apply", "--observed", appearance)
-	end
-end
-
-local function theme_cycle(window)
-	theme_run("cycle")
-	sync(window)
 end
 
 -- QuickSelect patterns: tmux-thumbs replacement.
@@ -326,14 +298,6 @@ wezterm.on("format-tab-title", function(tab)
 	return title
 end)
 
-config.color_scheme = dark_scheme
-table.insert(config.keys, {
-	key = "C",
-	mods = "LEADER|SHIFT",
-	action = wezterm.action_callback(function(window)
-		theme_cycle(window)
-	end),
-})
 wezterm.on("window-config-reloaded", function(window)
 	sync(window)
 end)

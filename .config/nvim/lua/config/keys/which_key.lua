@@ -2,16 +2,6 @@ local wk = require("which-key")
 -- local oc = require("opencode")
 
 wk.add({
-  -- Theme
-  {
-    "<leader>sth",
-    function()
-      require("config.theme").cycle()
-    end,
-    desc = "Toggle theme",
-    mode = "n",
-  },
-
   -- Key
   { "<leader>!", '<Cmd>lua require("which-key").show({ mode = "n" })<CR>', desc = "which-key.show", mode = "n" },
   -- Snippet
