@@ -1,5 +1,5 @@
 version = 1
-mode = "system"                # system | dark | light
+mode = "dark"
 disabled = ["alacritty"]       # integrations that must not run
 
 # Names the generated overlays carry (Yazi, eilmeldung).
