@@ -5,7 +5,7 @@ matches:
     replace: "bin install github.com/$|$ .exe"
   - trigger: ":buni"
     replace: "bun add -g $|$@latest"
-  - trigger: ":yai"
+  - trigger: ":ypi"
     replace: "ya pkg add "
   - trigger: ":bash"
     replace: "#!/usr/bin/env bash"
