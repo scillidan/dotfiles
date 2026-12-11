@@ -4,20 +4,6 @@
 #   --config                    print the theme files and names, then exit
 set -eu
 
-for arg in "$@"; do
-    case $arg in
-    -c | --config-dir | --config-dir=*) exec eilmeldung "$@" ;;
-    esac
-done
-
-case $theme in
-system | dark | light) ;;
-*)
-    echo "eilmeldung-themes: --theme must be system, dark or light" >&2
-    exit 2
-    ;;
-esac
-
 self=$0
 case $self in */*) ;; *) self=$(command -v "$self") ;; esac
 dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd -P)
@@ -30,6 +16,21 @@ while [ "$#" -gt 0 ]; do
     --theme) [ "$#" -ge 2 ] || { echo "eilmeldung-themes: --theme needs a value" >&2; exit 2; }; theme=$2; shift 2 ;;
     --theme=*) theme=${1#*=}; shift ;;
     *) break ;;
+    esac
+done
+
+case $theme in
+system | dark | light) ;;
+*)
+    echo "eilmeldung-themes: --theme must be system, dark or light" >&2
+    exit 2
+    ;;
+esac
+
+# The user's own -c wins; do not override their config.
+for arg in "$@"; do
+    case $arg in
+    -c | --config-dir | --config-dir=*) exec eilmeldung "$@" ;;
     esac
 done
 

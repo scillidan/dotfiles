@@ -14,3 +14,7 @@ share_targets = [
 "g q" = ["share qutebrowser", "read", "nextunread"]
 "o" = ["share open-cli", "read", "nextunread"]
 "q" = ["quit"]
+
+[theme]
+base16_theme = "flexoki-dark"
+# base16_theme = "flexoki-light"
