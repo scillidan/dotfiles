@@ -6,32 +6,32 @@ ob: bash urls-open.sh
 ptf: bash puzz_transform.sh
 psort: bash puzz_sort.sh
 
-## LLM
-abbr: bash llm.sh --host http://localhost:8010 --task abbreviate --model gemma-3-4b-it-qat
-abbrd: bash llm.sh --task abbreviate --model deepseek-flash
-cmnt: bash llm.sh --host http://localhost:8010 --task comment --model mistral-7b-instruct-v0.3
-cmntd: bash llm.sh --task comment --model deepseek-flash
-expl: bash llm.sh --host http://localhost:8010 --task explain --model gemma-3-4b-it-qat
-expld: bash llm.sh --task explain --model deepseek-flash
-gmmr: bash llm.sh --host http://localhost:8010 --task grammar --model gemma-2b-coedit
-gmmrd: bash llm.sh --task grammar --model deepseek-flash
-sum: bash llm.sh --host http://localhost:8010 --task summarize --model gemma-3-12b-it
-sumd: bash llm.sh --task summarize --model deepseek-flash
-trans: bash llm.sh --host http://localhost:8010 --task translate --model gemma-3-4b-it-qat
-transd: bash llm.sh --task translate --model deepseek-flash
-transh: bash llm.sh --host http://localhost:8010 --task translate --model hy-mt3-1.8b
-lambda: bash llm.sh --host http://localhost:8010 --task lambda-replace --model gemma-3-4b-it-qat
-cmts: git add -p && bash llm.sh --host http://localhost:8010 --task commit --model commit-splitter-4b | clip
-cmtc: git add -p && bash llm.sh --host http://localhost:8010 --task commit --model commitcraft-0.5b | clip
+## llm-scripts
+abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "%USERHOME%\Share\files\tables\abbreviation.txt"
+abbrd: bash llm.sh --prompt abbreviate --model deepseek-flash --include
+cmnt: bash llm.sh --host http://localhost:8010 --prompt comment --model mistral-7b-instruct-v0.3
+cmntd: bash llm.sh --prompt comment --model deepseek-flash
+expl: bash llm.sh --host http://localhost:8010 --prompt explain --model gemma-3-4b-it-qat
+expld: bash llm.sh --prompt explain --model deepseek-flash
+gmmr: bash llm.sh --host http://localhost:8010 --prompt grammar --model gemma-2b-coedit
+gmmrd: bash llm.sh --prompt grammar --model deepseek-flash
+sum: bash llm.sh --host http://localhost:8010 --prompt summarize --model gemma-3-12b-it
+sumd: bash llm.sh --prompt summarize --model deepseek-flash
+trans: bash llm.sh --host http://localhost:8010 --prompt translate --model gemma-3-4b-it-qat
+transd: bash llm.sh --prompt translate --model deepseek-flash
+transh: bash llm.sh --host http://localhost:8010 --prompt translate --model hy-mt3-1.8b
+lambda: bash llm.sh --host http://localhost:8010 --prompt lambda-replace --model gemma-3-4b-it-qat
+cmts: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commit-splitter-4b | clip
+cmtc: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commitcraft-0.5b | clip
+cmtf: bash llm.sh --host http://localhost:8010 --prompt commit-fix --model commit | clip
+cmtfd: bash llm.sh --prompt commit-fix --model deepseek-flash | clip
+simc: bash llm.sh --prompt similar-commit
+prd: bash llm.sh --host http://localhost:8010 --prompt pr-desc --model commit | clip
+prdd: bash llm.sh --prompt pr-desc --model deepseek-flash | clip
+chlg: bash llm.sh --host http://localhost:8010 --prompt changelog --model commit | clip
+chlgd: bash llm.sh --prompt changelog --model deepseek-flash | clip
 
-## alacrity
-ala: bash alacritty-themes.sh
-alc: bash alacritty-command.sh
-
-## eilmeldung
-elm: bash eilmeldung-themes.sh
-
-## fzf
+## fzf-scripts
 fg: bash fzf-ripgrep.sh --search
 fgf: bash fzf-ripgrep.sh "$USERHOME/Share/files" --search
 ## Use with alacritty-command "<command>" in Vicinae - Commands Custom Commands
@@ -46,6 +46,13 @@ fcmd: bash fzf-txt.sh commands --search
 fsct: bash fzf-txt.sh shortcuts --search
 fbs: bash fzf-txt.sh bookmarks-search --search
 fcr: bash fzf-txt.sh commands-run --search
+
+## alacrity
+ala: bash alacritty-themes.sh
+alc: bash alacritty-command.sh
+
+## eilmeldung
+elm: bash eilmeldung-themes.sh
 
 ## Git
 git-init: bash git-init.sh
