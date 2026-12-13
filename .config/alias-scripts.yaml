@@ -21,15 +21,15 @@ trans: bash llm.sh --host http://localhost:8010 --prompt translate --model gemma
 transd: bash llm.sh --prompt translate --model deepseek-flash
 transh: bash llm.sh --host http://localhost:8010 --prompt translate --model hy-mt3-1.8b
 lambda: bash llm.sh --host http://localhost:8010 --prompt lambda-replace --model gemma-3-4b-it-qat
-cmts: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commit-splitter-4b | clip
-cmtc: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commitcraft-0.5b | clip
-cmtf: bash llm.sh --host http://localhost:8010 --prompt commit-fix --model commit | clip
-cmtfd: bash llm.sh --prompt commit-fix --model deepseek-flash | clip
+cmts: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commit-splitter-4b
+cmtc: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commitcraft-0.5b
+cmtf: bash llm.sh --host http://localhost:8010 --prompt commit-fix --model commit
+cmtfd: bash llm.sh --prompt commit-fix --model deepseek-flash
 simc: bash llm.sh --prompt similar-commit
-prd: bash llm.sh --host http://localhost:8010 --prompt pr-desc --model commit | clip
-prdd: bash llm.sh --prompt pr-desc --model deepseek-flash | clip
-chlg: bash llm.sh --host http://localhost:8010 --prompt changelog --model commit | clip
-chlgd: bash llm.sh --prompt changelog --model deepseek-flash | clip
+prd: bash llm.sh --host http://localhost:8010 --prompt pr-desc --model commit
+prdd: bash llm.sh --prompt pr-desc --model deepseek-flash
+chlg: bash llm.sh --host http://localhost:8010 --prompt changelog --model commit
+chlgd: bash llm.sh --prompt changelog --model deepseek-flash
 
 ## fzf-scripts
 fg: bash fzf-ripgrep.sh --search

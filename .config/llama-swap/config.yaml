@@ -33,7 +33,7 @@ models:
     cmd: |
       ${server} \
         --port ${PORT} \
-        --model ${models_dir}/git-commit-message-splitter-Qwen3-4B-i1-Q4_K_M.gguf \
+        --model ${models_dir}/git-commit-message-splitter-Qwen3-4B.i1-Q4_K_M.gguf \
         --ctx-size 8192 \
         -ngl 99 \
         --flash-attn on \
