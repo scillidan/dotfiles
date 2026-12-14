@@ -19,9 +19,6 @@
     "input.delete.word.forward": "ctrl+delete",
     "input.delete.word.backward": "ctrl+backspace"
   },
-  "plugins": [
-    "@cortexkit/opencode-magic-context@latest"
-  ],
   "attention": {
     "notifications": true
   },

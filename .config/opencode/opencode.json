@@ -170,11 +170,11 @@
     { "action": "shell", "effect": "deny", "resource": "*findstr*" },
     { "action": "shell", "effect": "deny", "resource": "*dir * /s*" }
   ],
-  "plugin": [
+  "plugins": [
     "@plannotator/opencode@latest",
-    "@cortexkit/opencode-magic-context@latest",
     "@slkiser/opencode-quota@latest",
-    "{env:USERHOME}\\Local\\Source\\opencode\\ponytail\\.opencode\\plugins"
+    "@dietrichgebert/ponytail@latest",
+    "context-mode@latest"
   ],
   "providers": {
     "deepseek": {

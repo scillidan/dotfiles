@@ -5,6 +5,8 @@ gh-disable-workflow: bash gh-disable-workflow.sh
 ob: bash urls-open.sh
 ptf: bash puzz_transform.sh
 psort: bash puzz_sort.sh
+pkgc: bash pkgs-clean.sh
+pkgu: bash pkgs-update-llm.sh
 
 ## llm-scripts
 abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "%USERHOME%\Share\files\tables\abbreviation.txt"
@@ -47,12 +49,14 @@ fsct: bash fzf-txt.sh shortcuts --search
 fbs: bash fzf-txt.sh bookmarks-search --search
 fcr: bash fzf-txt.sh commands-run --search
 
-## alacrity
+## Warper
 ala: bash alacritty-themes.sh
 alc: bash alacritty-command.sh
-
-## eilmeldung
 elm: bash eilmeldung-themes.sh
+nvd: bash neovide.sh
+oc: bash opencode-themes.sh --continue $* & reset
+y: yazi-cd $* && reset
+zjs: bash zellij-session.sh
 
 ## Git
 git-init: bash git-init.sh
@@ -66,15 +70,3 @@ ghrs: gh release list
 ghrd: gh release delete --cleanup-tag -y
 ntfy: gh-notify -ap -n 10
 tidy: gh-tidy
-
-## Neovide
-nvd: bash neovide.sh
-
-## terminal-theme-switch
-oc: bash opencode-themes.sh --continue $* & reset
-
-## yazi
-y: yazi-cd $* && reset
-
-## Zellij
-zjs: bash zellij-session.sh
