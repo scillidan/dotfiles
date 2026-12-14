@@ -1,0 +1,2 @@
+filter_exec: "(?i)qutebrowser\\.exe$"
+backend: Clipboard

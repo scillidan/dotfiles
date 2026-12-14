@@ -9,20 +9,20 @@ pkgc: bash pkgs-clean.sh
 pkgu: bash pkgs-update-llm.sh
 
 ## llm-scripts
-abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "%USERHOME%\Share\files\tables\abbreviation.txt"
-abbrd: bash llm.sh --prompt abbreviate --model deepseek-flash --include
-cmnt: bash llm.sh --host http://localhost:8010 --prompt comment --model mistral-7b-instruct-v0.3
-cmntd: bash llm.sh --prompt comment --model deepseek-flash
-expl: bash llm.sh --host http://localhost:8010 --prompt explain --model gemma-3-4b-it-qat
-expld: bash llm.sh --prompt explain --model deepseek-flash
-gmmr: bash llm.sh --host http://localhost:8010 --prompt grammar --model gemma-2b-coedit
-gmmrd: bash llm.sh --prompt grammar --model deepseek-flash
-sum: bash llm.sh --host http://localhost:8010 --prompt summarize --model gemma-3-12b-it
-sumd: bash llm.sh --prompt summarize --model deepseek-flash
-trans: bash llm.sh --host http://localhost:8010 --prompt translate --model gemma-3-4b-it-qat
-transd: bash llm.sh --prompt translate --model deepseek-flash
-transh: bash llm.sh --host http://localhost:8010 --prompt translate --model hy-mt3-1.8b
-lambda: bash llm.sh --host http://localhost:8010 --prompt lambda-replace --model gemma-3-4b-it-qat
+abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "%USERHOME%\Share\files\tables\abbreviation.txt" --message
+abbrd: bash llm.sh --prompt abbreviate --model deepseek-flash --include --message
+cmnt: bash llm.sh --host http://localhost:8010 --prompt comment --model mistral-7b-instruct-v0.3 --message
+cmntd: bash llm.sh --prompt comment --model deepseek-flash --message
+expl: bash llm.sh --host http://localhost:8010 --prompt explain --model gemma-3-4b-it-qat --message
+expld: bash llm.sh --prompt explain --model deepseek-flash --message
+gmmr: bash llm.sh --host http://localhost:8010 --prompt grammar --model gemma-2b-coedit --message
+gmmrd: bash llm.sh --prompt grammar --model deepseek-flash --message
+sum: bash llm.sh --host http://localhost:8010 --prompt summarize --model gemma-3-12b-it --message
+sumd: bash llm.sh --prompt summarize --model deepseek-flash --message
+trans: bash llm.sh --host http://localhost:8010 --prompt translate --model gemma-3-4b-it-qat --message
+transd: bash llm.sh --prompt translate --model deepseek-flash --message
+transh: bash llm.sh --host http://localhost:8010 --prompt translate --model hy-mt3-1.8b --message
+lambda: bash llm.sh --host http://localhost:8010 --prompt lambda-replace --model gemma-3-4b-it-qat --message
 cmts: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commit-splitter-4b
 cmtc: git add -p && bash llm.sh --host http://localhost:8010 --prompt commit --model commitcraft-0.5b
 cmtf: bash llm.sh --host http://localhost:8010 --prompt commit-fix --model commit

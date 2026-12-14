@@ -4,19 +4,6 @@
 Before starting any implementation task, load the `cq` skill and follow its Core Protocol.
 <!-- cq:end -->
 
-## Windows shell: never use `find`
-
-On Windows the bare `find` is `find.exe` (the file-find utility), NOT GNU find,
-and its flags/behavior are incompatible with the search tasks you'll be asked
-to do. **Never run `find` on this machine.**
-
-Use these instead:
-- Content search → the `rg`/`grep` tools or `fff_grep` / `fff_multi_grep`.
-- Finding files by name → `fff_find_files` or `glob`.
-- Counting / filtering shell output → use `rg -c` or pipe to `rg`, not `find`.
-- Listing a directory → `read` on the directory path, or `rg` with the
-  appropriate glob, never `dir /s`.
-
 <!-- context7 -->
 Use Context7 MCP to fetch current documentation whenever the user asks about a library, framework, SDK, API, CLI tool, or cloud service — even well-known ones like React, Next.js, Prisma, Express, Tailwind, Django, or Spring Boot. This includes API syntax, configuration, version migration, library-specific debugging, setup instructions, and CLI tool usage. Use even when you think you know the answer — your training data may not reflect recent changes. Prefer this over web search for library docs.
 

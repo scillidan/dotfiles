@@ -125,6 +125,12 @@ npmc: npm cache clean --force
 pnpmc: pnpm store prune
 yarnc: yarn cache clean
 
+## OpenCode
+oci: opencode plugin add
+ocpl: opencode plugin list
+ocpc: opencode plugin check
+ocpu: opencode plugin update
+
 ## pipe-renamer
 rnr: gsudo renamer --editor nvim *
 

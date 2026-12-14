@@ -5,9 +5,23 @@
       "mode": "primary",
       "model": "kimi-code/k3.1-pro",
       "permissions": [
-        { "action": "shell", "effect": "allow", "resource": "*" },
-        { "action": "edit", "effect": "allow", "resource": "*" }
-      ]
+        { "action": "shell", "effect": "allow", "resource": "git status *" },
+        { "action": "shell", "effect": "allow", "resource": "git diff *" },
+        { "action": "shell", "effect": "allow", "resource": "git log *" },
+        { "action": "shell", "effect": "allow", "resource": "git add *" },
+        { "action": "shell", "effect": "allow", "resource": "npm *" },
+        { "action": "shell", "effect": "allow", "resource": "pnpm *" },
+        { "action": "shell", "effect": "allow", "resource": "grep *" },
+
+        { "action": "edit", "effect": "allow", "resource": "*" },
+        { "action": "edit", "effect": "deny", "resource": "*.env*" },
+        { "action": "shell", "effect": "deny", "resource": "*rm -rf*" },
+        { "action": "shell", "effect": "deny", "resource": "*git reset --hard*" },
+        { "action": "shell", "effect": "deny", "resource": "*git clean -fd*" },
+        { "action": "shell", "effect": "deny", "resource": "*git push*--force*" },
+        { "action": "shell", "effect": "deny", "resource": "*DROP TABLE*" },
+        { "action": "shell", "effect": "deny", "resource": "*DROP DATABASE*" }
+      ],
     },
     "plan": {
       "mode": "primary",
@@ -166,9 +180,15 @@
   "permissions": [
     { "action": "webfetch", "effect": "allow", "resource": "*" },
     { "action": "websearch", "effect": "allow", "resource": "*" },
-    { "action": "shell", "effect": "allow", "resource": "*" },
+    { "action": "shell", "effect": "ask", "resource": "*" },
     { "action": "shell", "effect": "deny", "resource": "*findstr*" },
-    { "action": "shell", "effect": "deny", "resource": "*dir * /s*" }
+    { "action": "shell", "effect": "deny", "resource": "*dir * /s*" },
+    { "action": "shell", "effect": "deny", "resource": "*rm -rf*" },
+    { "action": "shell", "effect": "deny", "resource": "*git reset --hard*" },
+    { "action": "shell", "effect": "deny", "resource": "*git clean -fd*" },
+    { "action": "shell", "effect": "deny", "resource": "*git push*--force*" },
+    { "action": "shell", "effect": "deny", "resource": "*DROP TABLE*" },
+    { "action": "shell", "effect": "deny", "resource": "*DROP DATABASE*" }
   ],
   "plugins": [
     "@plannotator/opencode@latest",
@@ -248,7 +268,7 @@
       }
     }
   },
-  "shell": "cmd",
+  "shell": "bash",
   "skills": [
     "~/.agents/personal-skills"
   ],

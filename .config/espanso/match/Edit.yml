@@ -1,7 +1,7 @@
 matches:
   - trigger: ":aut"
     form: |
-      Authors: [[author]]🧙‍, scillidan🤡
+      Authors: [[author]]🧙, scillidan🤡
     form_fields:
       author:
         type: choice

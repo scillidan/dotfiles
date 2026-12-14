@@ -2,11 +2,8 @@ local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
 
--- Theme switching -------------------------------------------------------------
--- The wrappers live in Share/dotfiles/scripts/themes (*-themes.sh); this config
--- reads the mode and colour names from themes/data/themes.toml and asks WezTerm
--- for the window appearance. No subprocess, no generated state.
-local dotfiles = (os.getenv("USERHOME") or os.getenv("HOME") or "") .. "/Share/dotfiles"
+-- Theme switching
+local dotfiles = os.getenv("USERHOME") .. "/Share/dotfiles"
 local theme_config = dotfiles .. "/scripts/themes/data/themes.toml"
 
 local function theme_name(app, which)
@@ -88,7 +85,7 @@ end
 
 local NEXT_MODE = { system = "dark", dark = "light", light = "system" }
 
--- LEADER+SHIFT+C: write the next mode to themes.toml and apply it now.
+-- Write the next mode to themes.toml and apply it now.
 local function cycle_mode()
 	local file = io.open(theme_config, "r")
 	if not file then
@@ -188,7 +185,6 @@ config.warn_about_missing_glyphs = false
 
 config.disable_default_key_bindings = true
 config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
-
 config.keys = {
 	{ key = "F11", mods = "NONE", action = wezterm.action.ToggleFullScreen },
 	{ key = "f", mods = "LEADER|SHIFT", action = wezterm.action.ToggleFullScreen },
@@ -230,6 +226,14 @@ config.keys = {
 	{ key = "L", mods = "CTRL|ALT", action = wezterm.action.MoveTabRelative(1) },
 	{ key = "f", mods = "ALT", action = wezterm.action.SendString("bash fzf-files.sh\r") },
 	{ key = "g", mods = "ALT", action = wezterm.action.SendString("bash fzf-ripgrep.sh\r") },
+  { key = "g", mods = "CTRL|ALT", action = wezterm.action.SendString('bash fzf-ripgrep.sh "$USERHOME/Share/files"\r') },
+  { key = "b", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh bookmarks\r") },
+  { key = "t", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh cheatsheets\r") },
+  { key = "c", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh commands\r") },
+  { key = "s", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh shortcuts\r") },
+  { key = "b", mods = "CTRL|ALT", action = wezterm.action.SendString("bash fzf-txt.sh bookmarks-search\r") },
+  { key = "c", mods = "CTRL|ALT", action = wezterm.action.SendString("bash fzf-txt.sh commands-run\r") },
+  { key = "z", mods = "ALT", action = wezterm.action.SendString("tere-zoxide\r") },
 	{ key = "y", mods = "ALT", action = wezterm.action.SendString("yazi-cd\r") },
 	{ key = "g", mods = "LEADER",	action = wezterm.action.SpawnCommandInNewTab({ args = { "lazygit" } }) },
 	-- Shift+Enter -> CSI-u sequence so opencode can tell it apart from Enter
@@ -256,9 +260,6 @@ config.keys = {
 		end),
 	},
 	-- https://gist.github.com/quangIO/556fa4abca46faf40092282d0c11a367
-	-- Panes, zoom, and tab navigation live in Zellij now (see
-	-- Share/caches/dotfiles/wezterm/retired-keys.md); only the WezTerm-only
-	-- workspace actions stay here.
 	{ key = "C", mods = "LEADER|SHIFT",
 		action = wezterm.action_callback(function(window)
 			cycle_mode()
@@ -309,21 +310,14 @@ config.mouse_bindings = {
 	{	event = { Up = { streak = 1, button = "Left" } }, mods = "CTRL", action = act.OpenLinkAtMouseCursor }
 }
 
-if wezterm.target_triple == "linux" then
-	config.default_cwd = os.getenv("USERHOME") .. "/Downloads"
-	table.insert(config.keys, { key = "c", mods = "ALT", action = wezterm.action.SendString("tere\r")	})
-end
-
+config.default_cwd = os.getenv("USERHOME") .. "/Downloads"
 -- For Windows
 if wezterm.target_triple == "x86_64-pc-windows-msvc" then
-	local user = os.getenv("USERHOME")
-	config.default_cwd = user .. "\\Downloads"
-	config.default_prog = {
-		"cmd.exe",
-		"/k",
-		user .. "\\Share\\dotfiles_win\\.config\\clink\\init.cmd",
-	}
-	table.insert(config.keys, { key = "c", mods = "ALT", action = wezterm.action.SendString("tere.bat\r")	})
+  config.default_prog = {
+    "cmd.exe",
+    "/k",
+    os.getenv("USERHOME") .. "\\Share\\dotfiles_win\\.config\\clink\\init.cmd",
+  }
 end
 
 wezterm.on("trigger-vim-with-scrollback", function(window, pane)
