@@ -1,7 +1,8 @@
 #!/bin/sh
-# Theme wrapper: point OpenCode at the appearance for this run, then launch.
+# Point OpenCode at the appearance for this run, then launch.
 #   --theme system|dark|light   (default: system)
-#   --config                    print the theme names and env value, then exit
+#   --config                    print the theme names and env value
+
 set -eu
 
 self=$0
@@ -12,7 +13,7 @@ dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd -P)
 theme=system
 while [ "$#" -gt 0 ]; do
     case $1 in
-    --config) exec "$themes_python" "$dir/theme.py" config opencode ;;
+    --config) exec "$themes_python" "$dir/lib/theme.py" config opencode ;;
     --theme) [ "$#" -ge 2 ] || { echo "opencode-themes: --theme needs a value" >&2; exit 2; }; theme=$2; shift 2 ;;
     --theme=*) theme=${1#*=}; shift ;;
     *) break ;;

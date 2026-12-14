@@ -1,7 +1,8 @@
 #!/bin/sh
-# Theme wrapper: launch eilmeldung with a config dir carrying this run's theme.
+# Launch eilmeldung with a config dir carrying this run's theme.
 #   --theme system|dark|light   (default: system)
-#   --config                    print the theme files and names, then exit
+#   --config                    print the theme files and names
+
 set -eu
 
 self=$0
@@ -12,7 +13,7 @@ dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd -P)
 theme=system
 while [ "$#" -gt 0 ]; do
     case $1 in
-    --config) exec "$themes_python" "$dir/theme.py" config eilmeldung ;;
+    --config) exec "$themes_python" "$dir/lib/theme.py" config eilmeldung ;;
     --theme) [ "$#" -ge 2 ] || { echo "eilmeldung-themes: --theme needs a value" >&2; exit 2; }; theme=$2; shift 2 ;;
     --theme=*) theme=${1#*=}; shift ;;
     *) break ;;

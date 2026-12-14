@@ -1,7 +1,8 @@
 #!/bin/sh
-# Theme wrapper: give Yazi the flavour for this run, then launch.
+# Give Yazi the flavour for this run, then launch.
 #   --theme system|dark|light   (default: system)
-#   --config                    print the theme files and names, then exit
+#   --config                    print the theme files and names
+
 set -eu
 
 self=$0
@@ -12,7 +13,7 @@ dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd -P)
 theme=system
 while [ "$#" -gt 0 ]; do
     case $1 in
-    --config) exec "$themes_python" "$dir/theme.py" config yazi ;;
+    --config) exec "$themes_python" "$dir/lib/theme.py" config yazi ;;
     --theme) [ "$#" -ge 2 ] || { echo "yazi-themes: --theme needs a value" >&2; exit 2; }; theme=$2; shift 2 ;;
     --theme=*) theme=${1#*=}; shift ;;
     *) break ;;

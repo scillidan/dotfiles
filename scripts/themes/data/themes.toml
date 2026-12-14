@@ -1,9 +1,3 @@
-# Themes for the *-themes.sh wrappers in this directory's parent.
-#
-# mode = system follows the OS (and WezTerm's report when it is running).
-# dark/light are the names each app expects; override per app under
-# [themes.<app>]. An empty name keeps the app's own default.
-
 mode = "system"
 
 [themes]
@@ -11,7 +5,7 @@ dark = "flexoki-dark"
 light = "flexoki-light"
 
 [themes.wezterm]
-dark = ""                 # empty: keep WezTerm's built-in dark palette
+dark = ""
 light = "flexoki-light"
 
 [themes.nvim]

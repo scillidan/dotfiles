@@ -40,13 +40,15 @@ def prepare(value):
     temporary = os.path.join(STATE, f".alacritty-theme.toml.{os.getpid()}.tmp")
     shutil.copyfile(source, temporary)
     replace(temporary, THEME)
+    user_config = os.path.relpath(USER_CONFIG, STATE).replace(os.sep, "/")
+    theme = os.path.relpath(THEME, STATE).replace(os.sep, "/")
     write_atomic(
         LAUNCH,
         "# Generated: theme.py alacritty --theme system|dark|light\n"
         "[general]\n"
         "import = [\n"
-        f"  '{USER_CONFIG}',\n"
-        f"  '{THEME}',\n"
+        f"  '{user_config}',\n"
+        f"  '{theme}',\n"
         "]\n",
     )
     return LAUNCH
