@@ -4,3 +4,4 @@ auto_restart: true
 #   method: clipboard
 search_shortcut: Alt+Shift+e
 toggle_key: OFF
+post_form_delay: 400

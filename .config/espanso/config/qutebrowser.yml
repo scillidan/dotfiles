@@ -1,2 +1,2 @@
-filter_exec: "(?i)qutebrowser\\.exe$"
-backend: Clipboard
+filter_exec: 'qutebrowser'
+backend: clipboard
