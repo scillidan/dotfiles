@@ -1,0 +1,6 @@
+# https://github.com/Dicklesworthstone/destructive_command_guard
+
+[heredoc]
+enabled = true
+fallback_on_parse_error = true
+fallback_on_timeout = true
