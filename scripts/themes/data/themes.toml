@@ -15,3 +15,6 @@ light = "lauds"
 [themes.alacritty]
 dark = "dark.toml"
 light = "light.toml"
+[themes.qutebrowser]
+dark = "city-lights-theme.py"
+light = "base16-solarized-light.config.py"

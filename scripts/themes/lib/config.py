@@ -1,18 +1,45 @@
 """Themes, mode and colour names from themes.toml."""
 
-import tomllib
+import re
+
+try:
+    import tomllib
+except ImportError:
+    tomllib = None
 
 from paths import CONFIG
 
 MODES = ("system", "dark", "light")
 
 
+def _parse_simple(text):
+    """Parse the flat themes.toml schema for Python builds without tomllib."""
+    data = {}
+    current = data
+    for raw in text.splitlines():
+        line = raw.strip()
+        header = re.match(r"^\[([^\]]+)\]$", line)
+        if header:
+            current = data
+            for part in header.group(1).split("."):
+                current = current.setdefault(part.strip(), {})
+            continue
+        entry = re.match(r'^([A-Za-z0-9_.-]+)\s*=\s*"([^"]*)"', line)
+        if entry:
+            current[entry.group(1)] = entry.group(2)
+    return data
+
+
 def load():
     try:
         with CONFIG.open("r", encoding="utf-8-sig", newline="") as file:
-            return tomllib.loads(file.read())
+            text = file.read()
     except OSError:
         return {}
+    if tomllib is None:
+        return _parse_simple(text)
+    try:
+        return tomllib.loads(text)
     except tomllib.TOMLDecodeError as exc:
         raise SystemExit(f"themes: {CONFIG} is not valid TOML: {exc}")
 
@@ -25,15 +52,14 @@ def mode():
 def names(app):
     """(dark, light): [themes.<app>] wins, [themes] fills the gaps."""
     themes = load().get("themes", {})
+    dark, light = None, None
     for table in (themes.get(app), themes):
         if isinstance(table, dict):
-            dark, light = table.get("dark"), table.get("light")
-            if isinstance(dark, str) or isinstance(light, str):
-                return (
-                    dark if isinstance(dark, str) else None,
-                    light if isinstance(light, str) else None,
-                )
-    return None, None
+            if dark is None and isinstance(table.get("dark"), str):
+                dark = table["dark"]
+            if light is None and isinstance(table.get("light"), str):
+                light = table["light"]
+    return dark, light
 
 
 def name(app, appearance):

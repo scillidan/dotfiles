@@ -13,11 +13,12 @@ import eilmeldung
 import nvim
 import opencode
 import probe
+import qutebrowser
 import wezterm
 import yazi
 import zellij
 
-APPS = (yazi, eilmeldung, alacritty, opencode, zellij, wezterm, nvim)
+APPS = (yazi, eilmeldung, alacritty, opencode, zellij, wezterm, nvim, qutebrowser)
 MODULES = {app.NAME: app for app in APPS}
 MODES = ("system", "dark", "light")
 

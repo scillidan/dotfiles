@@ -1,4 +1,5 @@
 import os
+import sys
 
 userhome = os.environ.get("USERHOME", "")
 if userhome and not userhome.endswith(os.sep):
@@ -26,7 +27,13 @@ c.url.searchengines = {
     "ddg": "https://duckduckgo.com/?q={}",
 }
 
-config.source("themes/city-lights-theme.py")
+themes_lib = os.path.join(userhome, "Share", "dotfiles", "scripts", "themes", "lib")
+sys.path.insert(0, themes_lib)
+import config as themes_config
+import probe
+
+theme = themes_config.name("qutebrowser", probe.appearance())
+config.source(os.path.join("themes", theme))
 c.fonts.default_family = "Sarasa Term SC Nerd"
 c.scrolling.bar = "never"
 c.url.default_page = os.path.join(

@@ -8,11 +8,6 @@ local events = require("events")
 
 local config = wezterm.config_builder()
 
-themes.apply_to_config(config)
-keys.apply_to_config(config)
-mouse.apply_to_config(config)
-events.apply_to_config(config)
-
 config.colors = {
 	tab_bar = {
 		active_tab = {
@@ -73,4 +68,8 @@ if wezterm.target_triple == "x86_64-pc-windows-msvc" then
 		os.getenv("USERHOME") .. "\\Share\\dotfiles_win\\.config\\clink\\init.cmd",
 	}
 end
+themes.apply_to_config(config)
+keys.apply_to_config(config)
+mouse.apply_to_config(config)
+events.apply_to_config(config)
 return config

@@ -6,7 +6,7 @@ ob: bash urls-open.sh
 ptf: bash puzz_transform.sh
 psort: bash puzz_sort.sh
 pkgc: bash pkgs-clean.sh
-pkgu: bash pkgs-update-llm.sh
+pkgul: bash pkgs-update-llm.sh
 
 ## llm-scripts
 abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "%USERHOME%\Share\files\tables\abbreviation.txt" --message
