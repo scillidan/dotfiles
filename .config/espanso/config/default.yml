@@ -2,6 +2,6 @@ auto_restart: true
 # force_mode: clipboard
 # input:
 #   method: clipboard
-search_shortcut: Alt+Shift+e
+search_shortcut: Ctrl+Alt+Shift+e
 toggle_key: OFF
 post_form_delay: 400

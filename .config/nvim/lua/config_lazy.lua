@@ -106,8 +106,7 @@ require("lazy").setup(
         vim.api.nvim_set_hl(0, "BlinkCmpKindDict", { default = false, fg = "#92FFB8" })
       end },
     -- Snippet
-    { "L3MON4D3/LuaSnip",
-      build = "make install_jsregexp",
+    { "L3MON4D3/LuaSnip", version = "v2.*",
       dependencies = { "rafamadriz/friendly-snippets", "benfowler/telescope-luasnip.nvim" },
       config = require("config.luasnip") },
 
