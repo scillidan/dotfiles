@@ -248,7 +248,7 @@
       }
     }
   },
-  "shell": "bash",
+  "shell": "cmd.exe",
   "skills": [
     "~/.agents/personal-skills"
   ],

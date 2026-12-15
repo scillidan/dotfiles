@@ -36,6 +36,7 @@ chlgd: bash llm.sh --prompt changelog --model deepseek-flash
 ## fzf-scripts
 fg: bash fzf-ripgrep.sh --search
 fgf: bash fzf-ripgrep.sh "$USERHOME/Share/files" --search
+fe: bash fzf-es.sh --search
 ## Use with alacritty-command "<command>" in Vicinae - Commands Custom Commands
 fsdcv: bash fzf-sdcv.sh --search
 ftldr: bash fzf-tldr.sh --search
