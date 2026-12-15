@@ -1,6 +1,6 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
-local themes = require("themes")
+local themes = require("themes-switch")
 
 local module = {}
 

@@ -1,7 +1,7 @@
 local wezterm = require("wezterm")
 package.path = wezterm.config_dir .. "/?.lua;" .. package.path
 
-local themes = require("themes")
+local themes = require("themes-switch")
 local keys = require("keys")
 local mouse = require("mouse")
 local events = require("events")
