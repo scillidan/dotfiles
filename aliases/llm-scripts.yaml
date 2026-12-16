@@ -14,13 +14,13 @@ trans: bash llm.sh --host http://localhost:8010 --prompt translate --model gemma
 transd: bash llm.sh --prompt translate --model deepseek-flash --message
 transh: bash llm.sh --host http://localhost:8010 --prompt translate --model hy-mt3-1.8b --message
 lambda: bash llm.sh --host http://localhost:8010 --prompt lambda-replace --model gemma-3-4b-it-qat --message
-chs: git diff HEAD | bash llm.sh --host http://localhost:8010 --prompt change-summary --model commit-splitter-4b --stdin
+chs: git diff HEAD | bash llm.sh --host http://localhost:8010 --prompt change-summary --model commit-splitter-4b --stdin | bash llm.sh --host http://localhost:8010 --prompt pr-desc --model gemma-3-12b-it --stdin
 cmts: git diff HEAD | bash llm.sh --host http://localhost:8010 --prompt commit --model gemma-3-12b-it --stdin
 cmtd: git diff HEAD | bash llm.sh --prompt commit --model deepseek-flash --stdin
 cmtf: bash llm.sh --host http://localhost:8010 --prompt commit-fix --model commitcraft-0.5b
 cmtfd: bash llm.sh --prompt commit-fix --model deepseek-flash
 scmt: bash llm.sh --prompt similar-commit
-prd: bash llm.sh --host http://localhost:8010 --prompt pr-desc --model commit-splitter-4b
+prd: bash llm.sh --host http://localhost:8010 --prompt pr-desc --model gemma-3-12b-it
 prdd: bash llm.sh --prompt pr-desc --model deepseek-flash
-chlg: bash llm.sh --host http://localhost:8010 --prompt changelog --model commit-splitter-4b
+chlg: bash llm.sh --host http://localhost:8010 --prompt changelog --model gemma-3-12b-it
 chlgd: bash llm.sh --prompt changelog --model deepseek-flash
