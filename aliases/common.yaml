@@ -85,7 +85,14 @@ gfd: gfold
 gs: git status
 gc: git commit
 gcm: git commit -m
+gcme: git commit -e
 gp: git push
+
+## GitHub CLI
+ghrs: gh release list
+ghrd: gh release delete --cleanup-tag -y
+ntfy: gh-notify -ap -n 10
+tidy: gh-tidy
 
 ## gitmsg
 gmg: gitmsg
