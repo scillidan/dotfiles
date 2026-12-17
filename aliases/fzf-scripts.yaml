@@ -6,8 +6,8 @@ fe: bash fzf-es.sh --search
 ## Use with alacritty-command "<command>" in Vicinae - Commands Custom Commands
 fsdcv: bash fzf-sdcv.sh --search
 ftldr: bash fzf-tldr.sh --search
-fman: bash fzf-files.sh --path "$USERHOME/Local/Document/man" --search
-fdd: bash fzf-files.sh --path "$USERHOME/Local/Document/devdocs" --search
+fman: bash fzf-files.sh --path "$MAN_DB_DOCS_DIR" --search
+fdd: bash fzf-files.sh --path "$DEVDOCS_DOCS_DIR" --search
 ftb: bash fzf-files.sh --path "$USERHOME/Share/files/tables" --search
 fbkm: bash fzf-txt.sh bookmarks --search
 fcht: bash fzf-txt.sh cheatsheets --search
