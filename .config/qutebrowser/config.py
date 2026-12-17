@@ -62,6 +62,7 @@ c.hints.selectors["elements"] = [
     "td",
     "figcaption",
 ]
+config.bind(',b', 'spawn --detach brave "{url}"')
 config.bind(",gc", "spawn --userscript git-clone")
 config.bind(",rr", "spawn --userscript repomix-remote")
 config.bind(",ys", "spawn --userscript yank_sel_md")

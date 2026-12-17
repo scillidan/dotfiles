@@ -3,7 +3,7 @@
 -- In system mode it asks the OS: the registry on Windows, the portal on Linux.
 local M = {}
 
-local dotfiles = (vim.env.USERHOME or vim.env.HOME or "") .. "/Share/dotfiles"
+local dotfiles = (vim.env.USERHOME or "") .. "/Share/dotfiles"
 local themes_config = dotfiles .. "/scripts/themes/data/themes.toml"
 local is_windows = vim.fn.has("win32") == 1
 
