@@ -3,6 +3,7 @@
 e: bash explorer-cd.sh
 ef: bash es-files.sh
 pwshc: Clear-PowerShellHistory.cmd
+pkguf: pkgs-update-force.cmd
 
 ## scoop
 fscoop: fzf-scoop-buckets.cmd
