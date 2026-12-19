@@ -4,7 +4,6 @@ import sys
 userhome = os.environ.get("USERHOME", "")
 if userhome and not userhome.endswith(os.sep):
     userhome += os.sep
-downloads_dir = os.path.join(userhome, "Downloads")
 
 config.load_autoconfig(False)
 
@@ -12,13 +11,14 @@ c.auto_save.session = True
 c.content.cookies.accept = "all"
 c.content.cookies.store = True
 c.content.javascript.clipboard = "access"
-c.downloads.location.directory = downloads_dir
+c.downloads.location.directory = os.path.join(userhome, "Downloads")
 c.downloads.location.remember = False
 c.downloads.location.suggestion = "filename"
 c.downloads.remove_finished = 0
 c.input.insert_mode.auto_enter = True
 c.input.insert_mode.auto_load = False
 c.input.insert_mode.plugins = False
+c.qt.args = ["remote-debugging-port=9222"]
 c.session.default_name = "default"
 c.session.lazy_restore = True
 c.url.searchengines = {
@@ -44,8 +44,11 @@ c.url.default_page = os.path.join(
 c.window.hide_decoration = True
 c.zoom.default = "80%"
 
-c.aliases["ob"] = "open -t -- {clipboard}"
-c.aliases["ss"] = f"screenshot {downloads_dir}/screenshot-$(date +%s).png"
+c.aliases["cc"] = "config-source --clear"
+c.aliases["oc"] = "open -t -- {clipboard}"
+config.bind(",gc", "spawn --userscript get_cookies --port 9222 --format json")
+config.bind(",mc", "spawn --userscript media_catch")
+config.bind(",ob", 'spawn --detach brave "{url}"')
 c.hints.selectors["elements"] = [
     "p",
     "li",
@@ -62,5 +65,5 @@ c.hints.selectors["elements"] = [
     "td",
     "figcaption",
 ]
-config.bind(',b', 'spawn --detach brave "{url}"')
-config.bind(",ys", "spawn --userscript yank_sel_md")
+config.bind(",ss", "spawn --userscript screenshot_save")
+config.bind(",ym", "spawn --userscript yank_sel_md")
