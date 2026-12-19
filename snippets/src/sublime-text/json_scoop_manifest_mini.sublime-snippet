@@ -1,7 +1,7 @@
 <snippet>
   <content><![CDATA[
 {
-  "version": "v${4:version}",
+  "version": "${4:version}",
   "description": "$1",
   "homepage": "${3:baseurl}",
   "license": "${2:MIT}",
