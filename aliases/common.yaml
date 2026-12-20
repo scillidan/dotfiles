@@ -164,10 +164,13 @@ scr: scooter
 
 ## Skills
 sks: skills search
-ski: skills add -g
-sku: skills remove -g
-skl: skills list -g
-skup: skills update
+ski: skills add
+sku: skills remove
+skl: skills list
+sku: skills update
+
+## skillshare
+skls: skillshare
 
 ## trashy
 rmy: trash

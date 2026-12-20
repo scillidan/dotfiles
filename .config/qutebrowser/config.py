@@ -47,6 +47,7 @@ c.zoom.default = "80%"
 c.aliases["cc"] = "config-source --clear"
 c.aliases["oc"] = "open -t -- {clipboard}"
 config.bind(",gc", "spawn --userscript get_cookies --port 9222 --format json")
+config.bind(",ic", "spawn --userscript image_catch")
 config.bind(",mc", "spawn --userscript media_catch")
 config.bind(",ob", 'spawn --detach brave "{url}"')
 c.hints.selectors["elements"] = [
@@ -65,5 +66,7 @@ c.hints.selectors["elements"] = [
     "td",
     "figcaption",
 ]
-config.bind(",ss", "spawn --userscript screenshot_save")
-config.bind(",ym", "spawn --userscript yank_sel_md")
+config.bind(",rf", "spawn --userscript rss_feed_find")
+config.bind(",sf", "spawn --userscript screenshot_full_page")
+config.bind(",ss", "spawn --userscript screenshot")
+config.bind(",ym", "spawn --userscript yank_select_as_markdown")

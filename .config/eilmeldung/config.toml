@@ -10,9 +10,9 @@ share_targets = [
 ]
 
 [input_config.mappings]
-"g b" = ["share brave", "read", "nextunread"]
-"g q" = ["share qutebrowser", "read", "nextunread"]
-"o" = ["share open-cli", "read", "nextunread"]
+"g b" = ["share brave", "read", "move nextunread"]
+"g q" = ["share qutebrowser", "read", "move nextunread"]
+"o" = ["share open-cli", "read", "move nextunread"]
 "q" = ["quit"]
 
 [theme]

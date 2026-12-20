@@ -118,7 +118,7 @@
         </Command>
         <Program>
           <ID>{06AFBB66-C646-44C1-9C05-C472014D2EA3}</ID>
-          <Icon>C:\Users\User\Share\scripts\context\share\sendto.ico</Icon>
+          <Icon>C:\Users\User\Share\scripts\scripts\context\share\sendto.ico</Icon>
           <Hint>arcs_7zip</Hint>
           <Command>bash</Command>
           <Params>%"0 arcs_7zip.sh --dc --list=%LQ</Params>

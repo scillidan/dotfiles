@@ -1,7 +1,7 @@
 ## https://github.com/scillidan/llm-scripts
 
-abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "%USERHOME%\Share\files\tables\abbreviation.txt" --message
-abbrd: bash llm.sh --prompt abbreviate --model deepseek-flash --include --message
+abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "$USERHOME\Share\files\tables\abbreviation.txt" --message
+abbrd: bash llm.sh --prompt abbreviate --model deepseek-flash --include "$USERHOME\Share\files\tables\abbreviation.txt" --message
 cmnt: bash llm.sh --host http://localhost:8010 --prompt comment --model mistral-7b-instruct-v0.3 --message
 cmntd: bash llm.sh --prompt comment --model deepseek-flash --message
 expl: bash llm.sh --host http://localhost:8010 --prompt explain --model gemma-3-4b-it-qat --message
