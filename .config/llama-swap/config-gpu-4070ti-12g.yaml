@@ -146,3 +146,18 @@ models:
     ttl: 600
     aliases:
       - "gemma3:1b"
+
+  qwen-vl:
+    # https://huggingface.co/ggml-org/Qwen2.5-VL-7B-Instruct-GGUF
+    cmd: |
+      ${server} \
+        --port ${PORT} \
+        --model ${models_dir}/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf \
+        --mmproj ${models_dir}/mmproj-Qwen2.5-VL-7B-Instruct-F16.gguf \
+        --alias qwen-vl \
+        --ctx-size 8192 \
+        -ngl 99 \
+        --flash-attn on \
+        --jinja \
+        --cache-type-k q8_0 --cache-type-v q8_0
+    ttl: 600
