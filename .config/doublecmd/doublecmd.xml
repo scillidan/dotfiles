@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<doublecmd DCVersion="1.2.11 gamma" ConfigVersion="16">
+<doublecmd DCVersion="1.2.12 gamma" ConfigVersion="16">
   <Toolbars>
     <MainToolbar>
       <Row>
@@ -121,7 +121,7 @@
           <Icon>C:\Users\User\Share\scripts\scripts\context\share\sendto.ico</Icon>
           <Hint>arcs_7zip</Hint>
           <Command>bash</Command>
-          <Params>%"0 arcs_7zip.sh --dc --list=%LQ</Params>
+          <Params>%"0 arcs_7zip.sh --dc --list=%LUQ</Params>
           <StartPath>%D</StartPath>
         </Program>
       </Row>

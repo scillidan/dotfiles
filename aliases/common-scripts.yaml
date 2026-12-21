@@ -13,7 +13,7 @@ ala: bash alacritty-themes.sh
 alc: bash alacritty-command.sh
 elm: bash eilmeldung-themes.sh
 nvd: bash neovide.sh
-oc: bash opencode-themes.sh --continue $* & reset
+oc: bash opencode-themes.sh
 y: yazi-cd $* && reset
 zjs: bash zellij-session.sh
 
