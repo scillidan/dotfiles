@@ -30,6 +30,9 @@ dgg: doggo A $* @8.8.8.8
 ## Double Commander
 db: doublecmd "$CD"
 
+## dua
+duai: dua interactive
+
 ## envx
 envxt: envx tui
 

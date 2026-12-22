@@ -2,6 +2,8 @@
 double_click_group = "default"
 clipboard_group = "translate"
 clipboard_hotkey_enabled = true
+idle_exit = true
+idle_exit_secs = 30
 
 [settings]
 clipboard_enabled = true

@@ -1,0 +1,2 @@
+[capture]
+dir = '${env:USERHOME}\Downloads\screen-tools'

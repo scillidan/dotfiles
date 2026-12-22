@@ -1,0 +1,27 @@
+[apps.wezterm]
+exe = 'wezterm_gui.exe'
+desktop = "current"
+place = "moveToCenter"
+
+[apps.sublime]
+exe = 'sublime_text.exe'
+place = "moveToBottomRight"
+
+[apps.neovide]
+exe = 'neovide.exe'
+place = "moveToBottomRight"
+
+[apps.doublecmd]
+exe = 'doublecmd.exe'
+desktop = "current"
+place = "moveToTopRight"
+
+[apps.brave]
+exe = 'brave.exe'
+desktop = "current"
+place = "moveToLeft"
+
+[apps.qutebrowser]
+exe = 'qutebrowser.exe'
+desktop = "current"
+place = "moveToLeft"
