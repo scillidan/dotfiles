@@ -3,7 +3,7 @@
   "agents": {
     "build": {
       "mode": "primary",
-      "model": "kimi-code/k3.1-pro",
+      "model": "kimi-code/k3.2-flash",
       "permissions": [
         { "action": "shell", "effect": "allow", "resource": "*" },
         { "action": "edit", "effect": "allow", "resource": "*" }
@@ -11,7 +11,7 @@
     },
     "plan": {
       "mode": "primary",
-      "model": "kimi-code/k3.1-pro",
+      "model": "kimi-code/k3.2-flash",
       "permissions": [
         { "action": "shell", "effect": "deny", "resource": "*" },
         { "action": "edit", "effect": "deny", "resource": "*" }
@@ -213,12 +213,12 @@
     },
     "kimi-code": {
       "models": {
-        "kimi-for-coding": {
+        "k3.2-flash": {
           "capabilities": {
             "input": ["text"],
             "output": ["text"]
           },
-          "name": "Kimi K2.8 Preview",
+          "name": "Kimi K3.2 Flash",
           "settings": {
             "thinking": {
               "effort": "high",

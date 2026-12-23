@@ -141,11 +141,20 @@ ocpl: opencode plugin list
 ocpc: opencode plugin check
 ocpu: opencode plugin update
 
+## pastel
+pc: pastel color
+pcbp: pastel colorblind prot
+pcbp: pastel colorblind deuter
+pcbp: pastel colorblind trit
+
 ## pipe-renamer
 rnr: gsudo renamer --editor nvim *
 
 ## pipx
 pxc: pipx cache purge
+
+## quien
+ip: quien
 
 ## Repomix
 rmix: repomix . --output _repomix.md
@@ -157,13 +166,13 @@ rpse: repos exec
 rpsu: repos update
 
 ## Resterm
-rtw: resterm --workspace "$USERHOME/Share/dotfiles/.config/resterm"
+rest: resterm --workspace "$USERHOME/Share/dotfiles/.config/resterm"
 
 ## Rust
 cgdc: cargo cache --dry-run --autoclean
 
 ## scooter
-scr: scooter
+sctr: scooter
 
 ## Skills
 sks: skills search
@@ -176,13 +185,19 @@ sku: skills update
 skls: skillshare
 
 ## trashy
-rmy: trash
+trl: trash list
+trr: trash restore
+trp: trash put
+tre: trash empty
 
 # uv
 uvc: uv cache clean
 
 ## WezTerminal
 wssh: wezterm ssh
+
+## witr
+port: witr
 
 ## yazi
 ypd: ya pkg delete

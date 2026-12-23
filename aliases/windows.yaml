@@ -18,7 +18,7 @@ sio: scoop info
 sup: scoop update
 gsup: gsudo scoop update
 sua: scoop update -a -k
-scc: scoop cleanup * && scoop cache rm *
+scsc: scoop cleanup * && scoop cache rm *
 
 ## Tabby
 tbon: gsudo servy-cli start --name="Tabby"
