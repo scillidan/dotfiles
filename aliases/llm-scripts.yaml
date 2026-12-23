@@ -2,25 +2,35 @@
 
 abbr: bash llm.sh --host http://localhost:8010 --prompt abbreviate --model gemma-3-4b-it-qat --include "$USERHOME\Share\files\tables\abbreviation.txt" --message
 abbrd: bash llm.sh --prompt abbreviate --model deepseek-flash --include "$USERHOME\Share\files\tables\abbreviation.txt" --message
+abbrk: bash llm.sh --prompt abbreviate --model kimi-k3.2-flash --include "$USERHOME\Share\files\tables\abbreviation.txt" --message
 cmnt: bash llm.sh --host http://localhost:8010 --prompt comment --model mistral-7b-instruct-v0.3 --message
 cmntd: bash llm.sh --prompt comment --model deepseek-flash --message
+cmntk: bash llm.sh --prompt comment --model kimi-k3.2-flash --message
 expl: bash llm.sh --host http://localhost:8010 --prompt explain --model gemma-3-4b-it-qat --message
 expld: bash llm.sh --prompt explain --model deepseek-flash --message
+explk: bash llm.sh --prompt explain --model kimi-k3.2-flash --message
 gmmr: bash llm.sh --host http://localhost:8010 --prompt grammar --model gemma-2b-coedit --message
 gmmrd: bash llm.sh --prompt grammar --model deepseek-flash --message
+gmmrk: bash llm.sh --prompt grammar --model kimi-k3.2-flash --message
 sum: bash llm.sh --host http://localhost:8010 --prompt summarize --model gemma-3-12b-it --message
 sumd: bash llm.sh --prompt summarize --model deepseek-flash --message
+sumk: bash llm.sh --prompt summarize --model kimi-k3.2-flash --message
 trans: bash llm.sh --host http://localhost:8010 --prompt translate --model gemma-3-4b-it-qat --message
 transd: bash llm.sh --prompt translate --model deepseek-flash --message
+transk: bash llm.sh --prompt translate --model kimi-k3.2-flash --message
 transh: bash llm.sh --host http://localhost:8010 --prompt translate --model hy-mt3-1.8b --message
 lambda: bash llm.sh --host http://localhost:8010 --prompt lambda-replace --model gemma-3-4b-it-qat --message
 chs: git diff HEAD | bash llm.sh --host http://localhost:8010 --prompt change-summary --model commit-splitter-4b --stdin | bash llm.sh --host http://localhost:8010 --prompt pr-desc --model gemma-3-12b-it --stdin
 cmts: git diff HEAD | bash llm.sh --host http://localhost:8010 --prompt commit --model gemma-3-12b-it --stdin
 cmtd: git diff HEAD | bash llm.sh --prompt commit --model deepseek-flash --stdin
+cmtk: git diff HEAD | bash llm.sh --prompt commit --model kimi-k3.2-flash --stdin
 cmtf: bash llm.sh --host http://localhost:8010 --prompt commit-fix --model commitcraft-0.5b
 cmtfd: bash llm.sh --prompt commit-fix --model deepseek-flash
+cmtfk: bash llm.sh --prompt commit-fix --model kimi-k3.2-flash
 scmt: bash llm.sh --prompt similar-commit
 prd: bash llm.sh --host http://localhost:8010 --prompt pr-desc --model gemma-3-12b-it
 prdd: bash llm.sh --prompt pr-desc --model deepseek-flash
+prdk: bash llm.sh --prompt pr-desc --model kimi-k3.2-flash
 chlg: bash llm.sh --host http://localhost:8010 --prompt changelog --model gemma-3-12b-it
 chlgd: bash llm.sh --prompt changelog --model deepseek-flash
+chlgk: bash llm.sh --prompt changelog --model kimi-k3.2-flash
