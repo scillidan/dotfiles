@@ -4,6 +4,7 @@ rbb: explorer.exe shell:RecycleBinFolder
 csl: clink installscripts --list
 csi: clink installscripts
 csu: clink uninstallscripts
+wf: wd fzf
 
 ## scoop
 ss: scoop search
