@@ -65,6 +65,7 @@ function module.apply_to_config(config)
     { key = "f", mods = "ALT", action = wezterm.action.SendString("bash fzf-files.sh\r") },
     { key = "g", mods = "ALT", action = wezterm.action.SendString("bash fzf-ripgrep.sh\r") },
     { key = "g", mods = "CTRL|ALT", action = wezterm.action.SendString('bash fzf-ripgrep.sh "$USERHOME/Share/files"\r') },
+    { key = "a", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh aliases\r") },
     { key = "b", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh bookmarks\r") },
     { key = "t", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh cheatsheets\r") },
     { key = "c", mods = "ALT", action = wezterm.action.SendString("bash fzf-txt.sh commands\r") },

@@ -1,9 +1,9 @@
 rbb: explorer.exe shell:RecycleBinFolder
 
 ## clink
-csl: clink installscripts --list
-csi: clink installscripts
-csu: clink uninstallscripts
+cisl: clink installscripts --list
+cisi: clink installscripts
+cisu: clink uninstallscripts
 wf: wd fzf
 
 ## scoop

@@ -6,8 +6,9 @@ matches:
       author:
         type: choice
         values:
-          - DeepSeek-V4-Pro
           - DeepSeek-V4.1-Flash
+          - DeepSeek-V4-Pro
+          - Kimi-K3.2-Flash
           - Kimi-K3.1-Pro
           - Hy4-preview
   - trigger: ":by"

@@ -9,6 +9,7 @@ ftldr: bash fzf-tldr.sh --search
 fman: bash fzf-files.sh --path "$MAN_DB_DOCS_DIR" --search
 fdd: bash fzf-files.sh --path "$DEVDOCS_DOCS_DIR" --search
 ftb: bash fzf-files.sh --path "$USERHOME/Share/files/tables" --search
+fala: bash fzf-txt.sh aliases --search
 fbkm: bash fzf-txt.sh bookmarks --search
 fcht: bash fzf-txt.sh cheatsheets --search
 fcmd: bash fzf-txt.sh commands --search
