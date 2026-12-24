@@ -93,15 +93,17 @@ c.hints.selectors["elements"] = [
 
 ## Aliases
 c.aliases["cc"] = "config-source --clear"
-c.aliases["oc"] = "open -t -- {clipboard}"
+c.aliases["hrl"] = "hint --rapid links --tab"
+c.aliases["opc"] = "open -t -- {clipboard}"
 
 ## Backend
 c.qt.args = ["remote-debugging-port=9222"]
 
 ## Bindings
+config.bind(",mpv", "spawn mpv {url}")
+config.bind(",brv", "spawn --detach brave {url}")
 config.bind(",gc", "spawn --userscript get_cookies --port 9222 --format json")
 config.bind(",ic", "spawn --userscript image_catch --webui")
-config.bind(",ob", 'spawn --detach brave "{url}"')
 config.bind(",rf", "spawn --userscript rss_feed_find")
 config.bind(",sf", "spawn --userscript screenshot_full_page --preview-in-tab")
 config.bind(",ss", "spawn --userscript screenshot --auto-save")
