@@ -16,3 +16,4 @@ fcmd: bash fzf-txt.sh commands --search
 fsct: bash fzf-txt.sh shortcuts --search
 fbs: bash fzf-txt.sh bookmarks-search --search
 fcr: bash fzf-txt.sh commands-run --search
+fpdf: bash fzf-rga.sh --whitelist "*.pdf" --search

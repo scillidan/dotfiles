@@ -33,6 +33,9 @@ db: doublecmd "$CD"
 ## dua
 duai: dua interactive
 
+## dum
+fnpm: dum -i
+
 ## envx
 envxt: envx tui
 
@@ -91,6 +94,21 @@ gcm: git commit -m
 gcme: git commit -e
 gp: git push
 
+## git-igitt
+ghis: git-igitt
+
+## git-open
+gop: git-open
+
+## git-recent
+grec: git-recent
+
+## gli-leaks
+glks: gitleaks dir
+
+## gitoxide
+gx: gitoxide
+
 ## GitHub CLI
 ghrs: gh release list
 ghrd: gh release delete --cleanup-tag -y
@@ -102,17 +120,8 @@ gmg: gitmsg
 gmgc: gitmsg --commit
 gmge: gitmsg --edit
 
-## git-open
-gop: git-open
-
-## git-recent
-grec: git-recent
-
 ## Go
 goc: go clean -cache -testcache -modcache
-
-## gli-leaks
-gls: gitleaks dir
 
 ## keepkit
 kpt: keepkit

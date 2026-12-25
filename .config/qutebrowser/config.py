@@ -107,11 +107,18 @@ config.bind(",brv", "spawn --detach brave {url}")
 config.bind(",csc", "spawn --userscript clear_site_cookies")
 config.bind(",gc", "spawn --userscript get_cookies --port 9222 --format json")
 config.bind(",ic", "spawn --userscript image_catch --webui")
+config.bind(
+    ",kg", "message-info 'Kage: clone started' ;; spawn --userscript kage_webui get"
+)
+config.bind(",kl", "spawn --userscript kage_webui list")
+config.bind(",kw", "spawn --userscript kage_webui webui")
 config.bind(",rf", "spawn --userscript rss_feed_find")
 config.bind(",ra", "spawn --userscript read_later add")
 config.bind(",rl", "spawn --userscript read_later list")
 config.bind(",sf", "spawn --userscript screenshot_full_page --preview-in-tab")
 config.bind(",ss", "spawn --userscript screenshot --auto-save")
-config.bind(",tt", "jseval -q -w main document.dispatchEvent(new Event('page-toc-toggle'))")
+config.bind(
+    ",tt", "jseval -q -w main document.dispatchEvent(new Event('page-toc-toggle'))"
+)
 config.bind(",wp", "spawn --userscript wappalyzer")
 config.bind(",ym", "spawn --userscript yank_select_as_markdown --yank")
