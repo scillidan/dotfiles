@@ -43,10 +43,12 @@ c.content.blocking.adblock.lists = [
 
 c.content.autoplay = False
 ALLOW = [
-    '*://github.com/*', '*://*.github.com/*',
-    '*://bilibili.com/*', '*://*.bilibili.com/*',
+    "*://github.com/*",
+    "*://*.github.com/*",
+    "*://bilibili.com/*",
+    "*://*.bilibili.com/*",
 ]
-PERMISSIONS = { 'content.autoplay': True }
+PERMISSIONS = {"content.autoplay": True}
 for pat in ALLOW:
     for name, value in PERMISSIONS.items():
         config.set(name, value, pat)
@@ -59,7 +61,7 @@ c.url.searchengines = {
 c.url.default_page = os.path.join(
     "file:///",
     userhome,
-    r"Share/dotfiles/.config/qutebrowser/default-page/qutebrowser-default-bindings.html",
+    r"Share/dotfiles/.config/qutebrowser/default-page/index.html",
 )
 
 ## Download
@@ -93,8 +95,8 @@ c.hints.selectors["elements"] = [
 
 ## Aliases
 c.aliases["cc"] = "config-source --clear"
-c.aliases["hrl"] = "hint --rapid links --tab"
-c.aliases["opc"] = "open -t -- {clipboard}"
+c.aliases["hrl"] = "hint --rapid links tab"
+c.aliases["ocb"] = "open -t -- {clipboard}"
 
 ## Backend
 c.qt.args = ["remote-debugging-port=9222"]
@@ -102,13 +104,14 @@ c.qt.args = ["remote-debugging-port=9222"]
 ## Bindings
 config.bind(",mpv", "spawn mpv {url}")
 config.bind(",brv", "spawn --detach brave {url}")
+config.bind(",csc", "spawn --userscript clear_site_cookies")
 config.bind(",gc", "spawn --userscript get_cookies --port 9222 --format json")
 config.bind(",ic", "spawn --userscript image_catch --webui")
 config.bind(",rf", "spawn --userscript rss_feed_find")
-config.bind(',ra', 'spawn --userscript read_later add')
-config.bind(',rr', 'spawn --userscript read_later read')
-config.bind(',rl', 'spawn --userscript read_later list')
-config.bind(',rx', 'spawn --userscript read_later clear')
+config.bind(",ra", "spawn --userscript read_later add")
+config.bind(",rl", "spawn --userscript read_later list")
 config.bind(",sf", "spawn --userscript screenshot_full_page --preview-in-tab")
 config.bind(",ss", "spawn --userscript screenshot --auto-save")
+config.bind(",tt", "jseval -q -w main document.dispatchEvent(new Event('page-toc-toggle'))")
+config.bind(",wp", "spawn --userscript wappalyzer")
 config.bind(",ym", "spawn --userscript yank_select_as_markdown --yank")

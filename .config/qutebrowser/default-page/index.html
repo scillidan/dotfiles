@@ -29,7 +29,7 @@
 <button id="toggle" title="Switch to day/night"><img id="icon" src="./brightness-4.svg"></button>
 <script>
     var light = "./qutebrowser-default-bindings.png";
-    var dark = "./qutebrowser-default-bindings_dark.png";
+    var dark = "./qutebrowser-default-bindings-dark.png";
     var iconLight = "./brightness-4.svg";
     var iconDark = "./brightness-7.svg";
     var img = document.getElementById("poster");
@@ -41,7 +41,7 @@
         icon.src = isDark ? iconDark : iconLight;
         localStorage.setItem("poster-dark", isDark ? "1" : "0");
     }
-    btn.onclick = function () { setMode(img.src.indexOf("_dark") === -1); };
+    btn.onclick = function () { setMode(img.src.indexOf("-dark") === -1); };
     if (localStorage.getItem("poster-dark") === "1") setMode(true);
 </script>
 </body>
