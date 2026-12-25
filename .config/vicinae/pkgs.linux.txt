@@ -1,0 +1,14 @@
+https://www.vicinae.com/extensions/professormahi/bang
+https://www.vicinae.com/extensions/gelei/bluetooth
+https://www.vicinae.com/extensions/xevrion/clean-keyboard
+https://www.vicinae.com/extensions/tiagem/coffee
+https://www.vicinae.com/extensions/manuelcontrera/color-picker
+https://www.vicinae.com/extensions/sameoldlab/fuzzy-files
+https://www.vicinae.com/extensions/davidseptimus/game-launcher
+https://www.vicinae.com/extensions/mmstroik/kde-system-settings
+https://www.vicinae.com/extensions/atybdot/keysmith
+https://www.vicinae.com/extensions/luggapugga/port-killer
+https://www.vicinae.com/extensions/leonkohli/process-manager
+https://www.vicinae.com/extensions/rastsislaux/pulseaudio
+https://www.vicinae.com/extensions/knoopx/systemd
+https://www.vicinae.com/extensions/dagimg-dot/wifi-commander
