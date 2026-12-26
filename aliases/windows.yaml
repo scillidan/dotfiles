@@ -1,13 +1,13 @@
 rbb: explorer.exe shell:RecycleBinFolder
 
-## clink
-cisl: clink installscripts --list
+cisl: clink installscripts --list # clink
 cisi: clink installscripts
 cisu: clink uninstallscripts
-wf: wd fzf
-
-## scoop
-ss: scoop search
+wf: wd fzf # clink-wd
+tbon: gsudo servy-cli start --name="Tabby" # Servy,Tabby
+tboff: gsudo servy-cli stop --name="Tabby"
+tbs: servy-cli status --name="Tabby"
+ss: scoop search # Scoop
 si: scoop install
 gsi: gsudo scoop install
 rsi: scoop-reinstall
@@ -20,8 +20,3 @@ sup: scoop update
 gsup: gsudo scoop update
 sua: scoop update -a -k
 scsc: scoop cleanup * && scoop cache rm *
-
-## Tabby
-tbon: gsudo servy-cli start --name="Tabby"
-tboff: gsudo servy-cli stop --name="Tabby"
-tbs: servy-cli status --name="Tabby"

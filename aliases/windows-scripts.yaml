@@ -2,11 +2,10 @@
 
 e: bash explorer-cd.sh
 ef: bash es-files.sh
-pwshc: Clear-PowerShellHistory.cmd
 pkguf: pkgs-update-force.cmd
+pwshc: Clear-PowerShellHistory.cmd
 
-## scoop
-fscoop: fzf-scoop-buckets.cmd
+fscoop: fzf-scoop-buckets.cmd # Scoop
 schk: scoop-formatjson-checkver.cmd "$*"
 sdep: scoop-check-depends.cmd "$*"
 sldd: scoop-ldd.cmd $1

@@ -1,11 +1,21 @@
 matches:
-  - trigger: ":chat"
+  - trigger: ":echat"
     form: |
       chats: [[chat]]
     form_fields:
       chat:
         type: choice
         values:
-          - 做原子化git add+规范commit+push
+          - 'Do "atomic git add + standardized commit"'
+          - '- Give me PR descriptions: include the Features, Checks and relevant Limitations, or and Service Lifecycle'
+          - 'What is $|$, and when is it used?'
+          - 'Replace the text_s ill-chosen conventional renderings — such as $|$, which is literally unintelligible — and re-coin the technical terminology by re-deriving it from etymology, function, and first principles.'
+  - trigger: ":chat"
+    form: |
+      cchats: [[cchat]]
+    form_fields:
+      cchat:
+        type: choice
+        values:
           - 是什么，用于什么具体用途
           - 替换这段文本中的糟糕惯例术语如$|$等（从字面意思看完全莫名其妙），从语源/功能/第一性原理触发，重新翻译专业术语

@@ -1,60 +1,43 @@
 clr: clear
-alas: alass $1.$2 $1.$3 $1.alass.$3
 
-## actionlint
-actl: actionlint && zizmor .
-
-## bin
-binu: bin remove
-binc: bin prune
-
-## Bun
-buni: bun add -g
+## Dev
+fnpm: dum -i
+## -API
+rest: resterm --workspace "$USERHOME/Share/dotfiles/.config/resterm"
+## -Clean
+clrk: kondo
+clrn: npkill
+## -Lib
+buni: bun add -g # bun
 bunix: bun add --registry https://npmreg.proxy.ustclug.org -g
 bunu: bun rm -g
 bunc: bun pm cache rm
+goc: go clean -cache -testcache -modcache # Go
+condac: conda create # Miniforge3
+condaa: conda activate
+condar: conda remove
+condal: conda list
+npmc: npm cache clean --force # Node.js
+pnpmc: pnpm store prune
+yarnc: yarn cache clean
+pxc: pipx cache purge # pipx
+cgdc: cargo cache --dry-run --autoclean # Rust
+uvc: uv cache clean # uv
 
-## Codemark
-cmt: codemark-tui
+## Explore
+db: doublecmd "$CD" # Double Commander
+ypd: ya pkg delete # yazi
+ypu: ya pkg upgrade
 
-## commandOK
-ok: commandok
-
-## Desktop Plus
-dp: desktop-plus-cli
-
-## doggo
-dga: doggo A $* @1.1.1.1
-dgg: doggo A $* @8.8.8.8
-
-## Double Commander
-db: doublecmd "$CD"
-
-## dua
-duai: dua interactive
-
-## dum
-fnpm: dum -i
-
-## envx
-envxt: envx tui
-
-## eza
-# grid view
-ls: eza --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
-l: eza --git-ignore --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
-# recursive tree
-lt: eza --tree --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
-tree: eza --tree --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
-# long view
-ll: eza --all --header --long --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
-llm: eza --all --header --long --sort=modified --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
-# maximal long view
-la: eza --long --binary --header --links --inode --group --created --modified --accessed --blocksize --all
-lx: eza --long --binary --header --links --inode --group --created --modified --accessed --blocksize --all --extended
-
-## forgit
-glo: forgit log
+## Git
+gfld: gfold
+ghis: git-igitt
+gop: git-open
+grec: git-recent
+glks: gitleaks dir
+gx: gitoxide
+mgit: mgitstatus
+glo: forgit log # forgit
 grl: forgit reflog
 gd: forgit diff
 gso: forgit show
@@ -83,141 +66,55 @@ grw: forgit reword
 gwt: forgit worktree
 gwa: forgit worktree_add
 gwd: forgit worktree_delete
-
-## gfold
-gfd: gfold
-
-## Git
-gs: git status
+gs: git status # Git
 gc: git commit
 gcm: git commit -m
 gcme: git commit -e
 gfo: git fetch origin
 gp: git push
-
-## git-igitt
-ghis: git-igitt
-
-## git-open
-gop: git-open
-
-## git-recent
-grec: git-recent
-
-## gli-leaks
-glks: gitleaks dir
-
-## gitnr
-gnr: gitnr
-
-## gitoxide
-gx: gitoxide
-
-## GitHub CLI
-ghrs: gh release list
-ghrd: gh release delete --cleanup-tag -y
-ntfy: gh-notify -ap -n 10
-tidy: gh-tidy
-
-## gitmsg
-gmg: gitmsg
+gmg: gitmsg # gitmsg
 gmgc: gitmsg --commit
 gmge: gitmsg --edit
-
-## Go
-goc: go clean -cache -testcache -modcache
-
-## keepkit
-kpt: keepkit
-
-## lazygit
-lg: lazygit
+lg: lazygit # lazygit
 lgm: lazygit -sm half
-
-## mgitstatus
-mgit: mgitstatus
-
-## Miniforge3
-condac: conda create
-condaa: conda activate
-condar: conda remove
-condal: conda list
-
-## Node.js
-npmc: npm cache clean --force
-pnpmc: pnpm store prune
-yarnc: yarn cache clean
-
-## OpenCode
-oci: opencode plugin add
-ocpl: opencode plugin list
-ocpc: opencode plugin check
-ocpu: opencode plugin update
-
-## pastel
-pc: pastel color
-pcbp: pastel colorblind prot
-pcbp: pastel colorblind deuter
-pcbp: pastel colorblind trit
-
-## pipe-renamer
-rnr: gsudo renamer --editor nvim *
-
-## pipx
-pxc: pipx cache purge
-
-## quien
-ip: quien
-
-## Repomix
-rmix: repomix . --output _repomix.md
-
-## Repos
-rpss: repos status
+rpss: repos status # Repos
 rpsp: repos pull
 rpse: repos exec
 rpsu: repos update
 
-## Resterm
-rest: resterm --workspace "$USERHOME/Share/dotfiles/.config/resterm"
+## Git-Forge
+dp: desktop-plus-cli # Desktop Plus
+ghrs: gh release list # GitHub CLI
+ghrd: gh release delete --cleanup-tag -y
+ntfy: gh-notify -ap -n 10
+tidy: gh-tidy
 
-## Rust
-cgdc: cargo cache --dry-run --autoclean
+## Lint
+actl: actionlint && zizmor .
 
-## scooter
-sctr: scooter
-
-## Skills
-sks: skills search
+## LLM
+cmi: codemark-tui
+ok: commandok
+rmix: repomix . --output _repomix.md
+skls: skillshare
+oci: opencode plugin add # OpenCode
+ocpl: opencode plugin list
+ocpc: opencode plugin check
+ocpu: opencode plugin update
+sks: skills search # Skills
 ski: skills add
 sku: skills remove
 skl: skills list
 sku: skills update
 
-## skillshare
-skls: skillshare
+## PKG
+kpt: keepkit
+binu: bin remove # bin
+binc: bin prune
 
-## trashy
-trl: trash list
-trr: trash restore
-trp: trash put
-tre: trash empty
-
-# uv
-uvc: uv cache clean
-
-## WezTerminal
-wssh: wezterm ssh
-
-## witr
-port: witr
-
-## yazi
-ypd: ya pkg delete
-ypu: ya pkg upgrade
-
-## Zellij
-zj: zellij
+## Terminal
+wssh: wezterm ssh # WezTerminal
+zj: zellij # Zellij
 zja: zellij attach $*
 zjl: zellij list-sessions
 zjk: zellij kill-session $*
@@ -225,3 +122,39 @@ zjka: zellij kill-all-sessions
 zjd: zellij delete-session $*
 zjda: zellij delete-all-sessions
 zjm: zellij --layout minimal
+
+## Tool-Disk
+duai: dua interactive
+
+## Tool-Hardware
+usb: cyme
+usbi: usbtree
+
+## Tool-Network
+dns: doggo A $* @1.1.1.1 && doggo A $* @8.8.8.8
+dnsg: dnsglobe
+dnss: quien
+port: witr
+
+## Tool-Rename
+sctr: scooter
+rnr: gsudo renamer --editor nvim * # pipe-renamer
+
+## Util
+rml: trash list # trashy
+rmr: trash restore
+rmp: trash put
+rme: trash empty
+
+## Util-Env
+envi: envx tui
+
+## Util-View
+ls: eza --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all # grid view
+l: eza --git-ignore --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
+lt: eza --tree --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all # recursive tree
+tree: eza --tree --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
+ll: eza --all --header --long --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all # long view
+llm: eza --all --header --long --sort=modified --git --icons --classify --group-directories-first --time-style=long-iso --group --color-scale=all
+la: eza --long --binary --header --links --inode --group --created --modified --accessed --blocksize --all # maximal long view
+lx: eza --long --binary --header --links --inode --group --created --modified --accessed --blocksize --all --extended

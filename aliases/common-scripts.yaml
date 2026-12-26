@@ -1,7 +1,5 @@
 ## https://github.com/scillidan/scripts
 
-gh-del-workflow-run: bash gh-del-workflow-run.sh
-gh-disable-workflow: bash gh-disable-workflow.sh
 ob: bash urls-open.sh
 ptf: bash puzz_transform.sh
 psort: bash puzz_sort.sh
@@ -22,10 +20,4 @@ git-init: bash git-init.sh
 git-push: bash git-push.sh
 git-retag: bash git-retag.sh
 git-sync-upstream: bash git-sync-upstream.sh
-
-## GitHub CLI
 ips: bash gh-issue-pr.sh
-
-## llama-swap
-onls: bash llama-swap.sh --listen 127.0.0.1:8010
-
