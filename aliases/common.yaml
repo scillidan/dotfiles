@@ -92,6 +92,7 @@ gs: git status
 gc: git commit
 gcm: git commit -m
 gcme: git commit -e
+gfo: git fetch origin
 gp: git push
 
 ## git-igitt
@@ -105,6 +106,9 @@ grec: git-recent
 
 ## gli-leaks
 glks: gitleaks dir
+
+## gitnr
+gnr: gitnr
 
 ## gitoxide
 gx: gitoxide
