@@ -12,6 +12,10 @@ light = "flexoki-light"
 dark = "vanta"
 light = "lauds"
 
+[themes.opencode]
+dark = "flexoki"
+light = "flexoki"
+
 [themes.alacritty]
 dark = "dark.toml"
 light = "light.toml"

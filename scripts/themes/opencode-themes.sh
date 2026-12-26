@@ -29,8 +29,7 @@ system | dark | light) ;;
 esac
 
 if [ -z "${OPENCODE_CLI_CONFIG_CONTENT:-}" ]; then
-    look=$(themes opencode --theme "$theme")
-    OPENCODE_CLI_CONFIG_CONTENT="{\"theme\":{\"mode\":\"$look\"}}"
+    OPENCODE_CLI_CONFIG_CONTENT=$(themes opencode --theme "$theme")
     export OPENCODE_CLI_CONFIG_CONTENT
 fi
 
