@@ -1,6 +1,6 @@
 matches:
   - trigger: ":scope"
-    form: |
+    form: |-
       <scope>[[scope]]</scope>
     form_fields:
       scope:
@@ -17,3 +17,4 @@ matches:
           - text.m3u
           - text
         default: text
+    force_mode: clipboard

@@ -9,7 +9,6 @@ matches:
     replace: "ya pkg add "
   - trigger: ":bash"
     replace: "#!/usr/bin/env bash"
-  ## python
   - trigger: ":uvi"
     replace: "uv tool install --python 3.12 -U "
   - trigger: ":va"
@@ -19,7 +18,7 @@ matches:
   - trigger: ":torch"
     replace: "pip install torch $|$ --index-url https://download.pytorch.org/whl/cu124"
 
-  ## Arch:
+  ## Arch
   - trigger: ":ps"
     replace: "sudo pacman -S "
   - trigger: ":yas"

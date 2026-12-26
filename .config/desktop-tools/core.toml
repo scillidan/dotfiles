@@ -1,2 +1,15 @@
 [editor]
 command = "subl"
+
+[plugins]
+enabled = [
+    "window-tools",
+    "screen-tools",
+    "taskbar-tools",
+    "keyboard-auto-switch-back",
+    "keyboard-locker",
+    "keyboard-switch",
+    "keyboard-shell",
+    "goldendict-auto-search",
+    "goldendict-search-in-group",
+]

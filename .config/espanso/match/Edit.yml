@@ -1,6 +1,6 @@
 matches:
   - trigger: ":aut"
-    form: |
+    form: |-
       Authors: [[author]]🧙, scillidan🤡
     form_fields:
       author:
@@ -11,8 +11,9 @@ matches:
           - Kimi-K3.2-Flash
           - Kimi-K3.1-Pro
           - Hy4-preview
+    force_mode: clipboard
   - trigger: ":by"
-    form: |
+    form: |-
       [[by]]
     form_fields:
       by:
@@ -23,8 +24,9 @@ matches:
           - 'Gemma-3-12B-IT (Q5_K_M)'
           - 'Gemma-3-4B-IT (Q4_K_M)'
           - '[perplexity.ai]'
+    force_mode: clipboard
   - trigger: ":cmmt"
-    form: |
+    form: |-
       [[comments]]
     form_fields:
       comments:
@@ -32,8 +34,9 @@ matches:
         values:
           - 'It has $|$ Stars on Github.'
           - 'Thanks for your review!'
+    force_mode: clipboard
   - trigger: ":cmt"
-    form: |
+    form: |-
       [[commit]]
     form_fields:
       commit:
@@ -42,8 +45,9 @@ matches:
           - 'merge to ScoopInstaller/Extras$|$; clean up'
           - '**Full Changelog**: https://github.com/scillidan/$|$/compare/v...v'
           - 'ci: code simplified'
+    force_mode: clipboard
   - trigger: ":lic"
-    form: |
+    form: |-
       [[license]]
     form_fields:
       license:
@@ -51,3 +55,4 @@ matches:
         values:
           - 'any later version'
           - 'Incompatible With Secondary Licenses'
+    force_mode: clipboard

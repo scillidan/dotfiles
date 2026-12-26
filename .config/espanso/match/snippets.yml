@@ -1,6 +1,6 @@
 matches:
   - trigger: ":snip"
-    form: |
+    form: |-
       [[snip]]
     form_fields:
       snip:
@@ -13,3 +13,4 @@ matches:
           - r7-7840hs-revios
           - s9110
         default: text
+    force_mode: clipboard
