@@ -72,9 +72,9 @@ wk.add({
   { "gM", "<Cmd>Glance implementations<CR>", desc = "Glance implementations", mode = "n" },
   -- Replace
   { "<leader>gf", '<Cmd>lua require("grug-far").open({ engine = "astgrep" })<CR>', desc = "grug-far.open", mode = "n" },
+  { "<leader>sr", function() require("ssr").open() end, desc = "Open SSR", mode = { "n", "x" } },
   { "<leader>cr", function() require("config.scooter").open_scooter() end, desc = "Open scooter", mode = "n" },
-  {
-    "<leader>cR",
+  { "<leader>cR",
     function()
       local text = vim.fn.getreg("v")
       if text == "" then

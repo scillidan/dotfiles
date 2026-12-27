@@ -238,6 +238,7 @@ require("lazy").setup(
       end },
     -- Replace
     { "MagicDuck/grug-far.nvim", opts = {} },
+    { "cshuaimin/ssr.nvim", module = "ssr" },
     -- Save
     { "Pocco81/auto-save.nvim",
       config = function()
@@ -363,6 +364,10 @@ require("lazy").setup(
       config = function()
         require("config.devdocs")
       end },
+    { "Wansmer/symbol-usage.nvim", event = 'BufReadPre',
+      config = function()
+        require('symbol-usage').setup()
+      end },
     { "S1M0N38/love2d.nvim", enabled = false, event = "VeryLazy", opts = {} },
     { "Mathijs-Bakker/godotdev.nvim",
       dependencies = { "nvim-lspconfig", "nvim-dap", "nvim-dap-ui", "nvim-treesitter" } },
@@ -389,7 +394,7 @@ require("lazy").setup(
         vim.g.tabby_inline_completion_trigger = "auto"
       end },
 
-    -- Others
+    -- Misc
     { "vodchella/hodur.nvim",
       config = function()
         require("config.keys.hodur")
@@ -406,6 +411,9 @@ require("lazy").setup(
       event = "VeryLazy",
       opts = {},
       keys = require("config.keys.neolij") },
+    { "jaipandya/vimninja.nvim", event = "VeryLazy",
+      opts = {},
+    },
     rocks = { enabled = true }
   }
 )

@@ -114,6 +114,12 @@ on   = ["s", "p"]
 run  = "plugin fd-fzf preview"
 desc = "Jump to directory (preview)"
 
+## zjump
+[[mgr.prepend_keymap]]
+on   = [ "g", "z" ]
+run  = "plugin zjump"
+desc = "Jump (zoxide)"
+
 ## clipboard-jump
 [[mgr.prepend_keymap]]
 on   = [ "g", "p" ]
