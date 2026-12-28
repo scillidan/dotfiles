@@ -97,10 +97,13 @@ cmi: codemark-tui
 ok: commandok
 rmix: repomix . --output _repomix.md
 skls: skillshare
-oci: opencode plugin add # OpenCode
+ocpi: opencode plugin add # OpenCode
 ocpl: opencode plugin list
 ocpc: opencode plugin check
 ocpu: opencode plugin update
+ocm: opencode mini
+ocs: opencode session
+Ocss: opencode service stop
 sks: skills search # Skills
 ski: skills add
 sku: skills remove
