@@ -19,6 +19,6 @@
     "input.delete.word.backward": "ctrl+backspace"
   },
   "session": { "sidebar": "auto", "scrollbar": false, "thinking": "show" },
-  "tabs": { "mode": "off" },
+  // "tabs": { "mode": "off" },
   "theme": { "name": "flexoki", "mode": "system" },
 }
