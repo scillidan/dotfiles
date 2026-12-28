@@ -32,6 +32,16 @@ require("custom-shell"):setup({ history_path = "default", save_history = true })
 ---- https://github.com/ThomasVanRiel/repo-status.yazi#what-is-shown
 require("repo-status"):setup()
 require("git"):setup({ order = 1500 })
+-- default config
+require('preview-font'):setup({
+  text = 'ABCDEF abcdef\n0123456789 \noO08 iIlL1 g9qCGQ\n8%& <([{}])>\n.,;: @#$-_="\n== <= >= != ffi\nâéùïøçÃĒÆœ\n및개요これ直楽糸',
+  canvas_size = '750x800',
+  font_size = 80,
+  bg = 'white',
+  fg = 'black',
+  mimes = { 'font/*' },
+  urls = { '*.{otf,ttf,woff,woff2}' },
+})
 
 if is_unix then
   if not is_termux then
