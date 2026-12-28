@@ -37,6 +37,9 @@ grec: git-recent
 glks: gitleaks dir
 gx: gitoxide
 mgit: mgitstatus
+ddiff: git -c diff.external=difft diff # difftastic
+dlog: git -c diff.external=difft log --ext-diff
+dshow: git -c diff.external=difft show --ext-diff
 glo: forgit log # forgit
 grl: forgit reflog
 gd: forgit diff
@@ -101,9 +104,8 @@ ocpi: opencode plugin add # OpenCode
 ocpl: opencode plugin list
 ocpc: opencode plugin check
 ocpu: opencode plugin update
-ocm: opencode mini
-ocs: opencode session
-Ocss: opencode service stop
+ocm: opencode mini --standalone
+ocl: opencode session list
 sks: skills search # Skills
 ski: skills add
 sku: skills remove

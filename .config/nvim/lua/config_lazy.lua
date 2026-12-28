@@ -176,6 +176,15 @@ require("lazy").setup(
     -- Buffer
     { "leath-dub/snipe.nvim", opts = {} },
     { "lewis6991/gitsigns.nvim", opts = {} },
+    -- { "lewis6991/gitsigns.nvim", opts = {
+    --   on_attach = function(bufnr)
+    --     local gs = require("gitsigns")
+    --     vim.keymap.set("n", "<leader>hs", gs.stage_hunk, { buffer = bufnr, desc = "Stage hunk" })
+    --     vim.keymap.set("v", "<leader>hs", function()
+    --       gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+    --     end, { buffer = bufnr, desc = "Stage selected lines" })
+    --   end,
+    -- } },
     { "olivgr/winbarbuf.nvim",
       config = function()
         require("winbarbuf").setup()

@@ -11,8 +11,8 @@ ala: bash alacritty-themes.sh
 alc: bash alacritty-command.sh
 elm: bash eilmeldung-themes.sh
 nvd: bash neovide.sh
-oc: bash opencode-themes.sh
-occ: bash opencode-themes.sh --continue
+oc: bash opencode-themes.sh --standalone
+occ: bash opencode-themes.sh --standalone --continue
 y: yazi-cd $* && reset
 zjs: bash zellij-session.sh
 
