@@ -393,7 +393,9 @@ require("lazy").setup(
         vim.g.tabby_agent_start_command = {"tabby-agent", "--stdio"}
         vim.g.tabby_inline_completion_trigger = "auto"
       end },
-
+    -- Git
+    { "chojs23/ec",
+      keys = require("config.keys.ec") },
     -- Misc
     { "vodchella/hodur.nvim",
       config = function()
@@ -412,8 +414,7 @@ require("lazy").setup(
       opts = {},
       keys = require("config.keys.neolij") },
     { "jaipandya/vimninja.nvim", event = "VeryLazy",
-      opts = {},
-    },
+      opts = {} },
     rocks = { enabled = true }
   }
 )
