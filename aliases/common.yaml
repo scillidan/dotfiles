@@ -36,7 +36,7 @@ gop: git-open
 grec: git-recent
 glks: gitleaks dir
 gx: gitoxide
-mgit: mgitstatus
+mgit: mgitstatus -e -b
 ddiff: git -c diff.external=difft diff # difftastic
 dlog: git -c diff.external=difft log --ext-diff
 dshow: git -c diff.external=difft show --ext-diff

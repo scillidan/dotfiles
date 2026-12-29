@@ -13,6 +13,11 @@ elm: bash eilmeldung-themes.sh
 nvd: bash neovide.sh
 oc: bash opencode-themes.sh --standalone
 occ: bash opencode-themes.sh --standalone --continue
+wts: worktrunk-cd switch
+wta: worktrunk-cd switch --create
+wtd: worktrunk-cd remove
+wtm: worktrunk-cd merge
+wtl: worktrunk-cd list
 y: yazi-cd $* && reset
 zjs: bash zellij-session.sh
 
