@@ -2,7 +2,11 @@ startup_commands = ["sync"]
 keep_articles_days = 365
 
 share_targets = [
-  "clipboard", "reddit", "mastodon", "instapaper", "telegram",
+  "clipboard",
+  "reddit",
+  "mastodon",
+  "instapaper",
+  "telegram",
 
   'open-cli open-cli "{url}"',
   'brave brave "{url}"',

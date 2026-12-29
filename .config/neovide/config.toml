@@ -13,7 +13,7 @@ wsl = false
 size = "1250x720"
 
 [font]
-normal = [ "Sarasa Term SC Nerd" ]
+normal = ["Sarasa Term SC Nerd"]
 size = 9.5
 
 [box-drawing]

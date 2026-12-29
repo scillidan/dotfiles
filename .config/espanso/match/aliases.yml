@@ -34,4 +34,4 @@ matches:
   - trigger: ":mlbin"
     replace: "mklink %USERPROFILE%\\.local\\bin\\$|$ %CD%\\"
   - trigger: ":clip"
-    replace: "powershell \"Get-Clipboard\" | "
+    replace: 'powershell "Get-Clipboard" | '

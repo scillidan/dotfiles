@@ -7,7 +7,7 @@
       "permissions": [
         { "action": "shell", "effect": "allow", "resource": "*" },
         { "action": "edit", "effect": "allow", "resource": "*" }
-      ],
+      ]
     },
     "plan": {
       "mode": "primary",
@@ -152,7 +152,7 @@
         "type": "local"
       },
       "browse": {
-        "command": [ "browse","mcp" ],
+        "command": ["browse", "mcp"],
         "cwd": "{env:USERHOME}",
         "disabled": true,
         "environment": {
@@ -249,8 +249,6 @@
     }
   },
   "shell": "cmd.exe",
-  "skills": [
-    "~/.agents/personal-skills"
-  ],
+  "skills": ["~/.agents/personal-skills"],
   "update": "disable"
 }

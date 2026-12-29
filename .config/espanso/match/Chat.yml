@@ -7,9 +7,9 @@ matches:
         type: choice
         values:
           - 'Do "atomic git add + standardized commit"'
-          - '- Give me PR descriptions: include the Features, Checks and relevant Limitations, or and Service Lifecycle'
-          - 'What is $|$, and when is it used?'
-          - 'Replace the text_s ill-chosen conventional renderings — such as $|$, which is literally unintelligible — and re-coin the technical terminology by re-deriving it from etymology, function, and first principles.'
+          - "- Give me PR descriptions: include the Features, Checks and relevant Limitations, or and Service Lifecycle"
+          - "What is $|$, and when is it used?"
+          - "Replace the text_s ill-chosen conventional renderings — such as $|$, which is literally unintelligible — and re-coin the technical terminology by re-deriving it from etymology, function, and first principles."
     force_mode: clipboard
   - trigger: ":ccht"
     form: |-

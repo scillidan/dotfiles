@@ -3,63 +3,43 @@
   "contributes": {
     "snippets": [
       {
-        "language": [
-          "all"
-        ],
+        "language": ["all"],
         "path": "./user/all.json"
       },
       {
-        "language": [
-          "css"
-        ],
+        "language": ["css"],
         "path": "./user/css.json"
       },
       {
-        "language": [
-          "html"
-        ],
+        "language": ["html"],
         "path": "./user/html.json"
       },
       {
-        "language": [
-          "javascript"
-        ],
+        "language": ["javascript"],
         "path": "./user/javascript.json"
       },
       {
-        "language": [
-          "json"
-        ],
+        "language": ["json"],
         "path": "./user/json.json"
       },
       {
-        "language": [
-          "latex"
-        ],
+        "language": ["latex"],
         "path": "./user/latex.json"
       },
       {
-        "language": [
-          "lua"
-        ],
+        "language": ["lua"],
         "path": "./user/lua.json"
       },
       {
-        "language": [
-          "m3u"
-        ],
+        "language": ["m3u"],
         "path": "./user/m3u.json"
       },
       {
-        "language": [
-          "markdown"
-        ],
+        "language": ["markdown"],
         "path": "./user/markdown.json"
       },
       {
-        "language": [
-          "yaml"
-        ],
+        "language": ["yaml"],
         "path": "./user/yaml.json"
       }
     ]

@@ -3,10 +3,7 @@
   "tuiCommandDisplay": "dialog",
   "showSessionTokens": false,
   "sessionTokenScope": "current",
-  "enabledProviders": [
-    "deepseek",
-    "kimi-code-plan-cn"
-  ],
+  "enabledProviders": ["deepseek", "kimi-code-plan-cn"],
   "formatStyle": "allWindows",
   "percentDisplayMode": "remaining",
   "tuiSidebarPanel": {

@@ -3,14 +3,14 @@ command = "subl"
 
 [plugins]
 enabled = [
-    "goldendict-auto-search",
-    "goldendict-search-in-group",
-    "keyboard-auto-switch-back",
-    "keyboard-keymap",
-    "keyboard-locker",
-    "keyboard-shell",
-    "keyboard-switch",
-    "screen-tools",
-    "taskbar-tools",
-    "window-tools",
+  "goldendict-auto-search",
+  "goldendict-search-in-group",
+  "keyboard-auto-switch-back",
+  "keyboard-keymap",
+  "keyboard-locker",
+  "keyboard-shell",
+  "keyboard-switch",
+  "screen-tools",
+  "taskbar-tools",
+  "window-tools",
 ]
