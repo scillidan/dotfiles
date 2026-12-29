@@ -2,7 +2,7 @@ rbb: explorer.exe shell:RecycleBinFolder
 
 cisl: clink installscripts --list # clink
 cisi: clink installscripts
-cisu: clink uninstallscripts
+cisd: clink uninstallscripts
 wf: wd fzf # clink-wd
 tbon: gsudo servy-cli start --name="Tabby" # Servy,Tabby
 tboff: gsudo servy-cli stop --name="Tabby"

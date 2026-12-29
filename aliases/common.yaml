@@ -10,7 +10,7 @@ clrn: npkill
 ## -Lib
 buni: bun add -g # bun
 bunix: bun add --registry https://npmreg.proxy.ustclug.org -g
-bunu: bun rm -g
+bund: bun rm -g
 bunc: bun pm cache rm
 goc: go clean -cache -testcache -modcache # Go
 condac: conda create # Miniforge3
@@ -108,13 +108,13 @@ ocm: opencode mini --standalone
 ocl: opencode session list
 sks: skills search # Skills
 ski: skills add
-sku: skills remove
+skd: skills remove
 skl: skills list
 sku: skills update
 
 ## PKG
 kpt: keepkit
-binu: bin remove # bin
+bind: bin remove # bin
 binc: bin prune
 
 ## Terminal
