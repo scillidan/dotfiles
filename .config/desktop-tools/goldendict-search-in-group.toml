@@ -1,7 +1,5 @@
 [goldendict]
 clipboard_hotkey_enabled = true
-idle_exit = true
-idle_exit_secs = 30
 
 [[group]]
 name = "default"
